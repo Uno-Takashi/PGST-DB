@@ -64,7 +64,14 @@ function renderBody(body: PageBody, siteUrl: string): string {
 function jsonLd(page: PageMeta, url: string, siteUrl: string, siteName: string): string {
   const data =
     page.breadcrumb === undefined
-      ? { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, url }
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: siteName,
+          url,
+          description: page.description,
+          inLanguage: 'ja',
+        }
       : {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
@@ -84,9 +91,18 @@ function jsonLd(page: PageMeta, url: string, siteUrl: string, siteName: string):
 export function renderPage(
   template: string,
   page: PageMeta,
-  { siteUrl, siteName }: { siteUrl: string; siteName: string },
+  {
+    siteUrl,
+    siteName,
+    homeTitle = siteName,
+  }: {
+    siteUrl: string
+    siteName: string
+    /** 見出しを持たないページ (入口) の title。省略するとサイト名だけ。 */
+    homeTitle?: string
+  },
 ): string {
-  const fullTitle = page.title === undefined ? siteName : `${page.title} | ${siteName}`
+  const fullTitle = page.title === undefined ? homeTitle : `${page.title} | ${siteName}`
   const url = `${siteUrl}${page.path}`
   let html = replaceTitle(template, fullTitle)
   html = replaceMeta(html, 'name', 'description', page.description)

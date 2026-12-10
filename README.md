@@ -121,7 +121,7 @@ pnpm sync:game <画像のフォルダ>   # 場所を指定する
 | -------------- | ----------------------------------------------- |
 | 言語・UI       | TypeScript / React 19                           |
 | ビルド         | Vite（ページごとの HTML と sitemap も書き出す） |
-| スタイル       | Tailwind CSS v4 / HeroUI のスタイル             |
+| スタイル       | Tailwind CSS v4                                 |
 | アニメーション | Motion / GSAP                                   |
 | テスト         | Vitest / Storybook                              |
 | 整形・検査     | oxfmt / oxlint / husky + lint-staged            |
@@ -152,6 +152,17 @@ scripts/            ゲームの画像を置くスクリプト
 リリースを作らずに公開だけをやり直すときは、[`deploy`](./.github/workflows/deploy.yml) を手動で実行します
 （リポジトリの Settings で Pages のソースを GitHub Actions にしておきます）。
 公開先の URL は [`.env`](./.env) の `VITE_SITE_URL` と `VITE_BASE_PATH` で決まります。
+
+### 検索と SNS 向けの情報
+
+- ページごとの HTML をビルド時に書き出し、title・説明文・canonical・OGP・構造化データ（JSON-LD）と、
+  中身の要約を入れています（[`build/`](./build/)）。JavaScript を実行しない収集器にも中身が届きます
+- SNS のカードの画像（`public/og.png`）とアイコン（`public/icon-*.png`、`apple-touch-icon.png`）は、
+  ゲームの画像を使わず、[`scripts/brand/`](./scripts/brand/) の HTML から作っています。
+  見た目を変えたときは `pnpm make:brand` で作り直します（手元の Chrome か Edge を使います）
+- 実装は [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) に沿わせています
+  （モーダルは `<dialog>`、検索欄は `<search>`、ページは開いたときに読み込む、など）。
+  `npx modern-web-guidance@latest legacy-scan src` で古い書き方が残っていないかを確かめられます
 
 ## 権利について
 

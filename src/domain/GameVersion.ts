@@ -17,7 +17,7 @@ export type GameVersion = {
 
 /** 配信日の新しい順に並べる (同じ日ならビルド ID の大きい順)。 */
 export function sortVersions(versions: readonly GameVersion[]): GameVersion[] {
-  return [...versions].sort(
+  return versions.toSorted(
     (a, b) => b.updated.localeCompare(a.updated) || Number(b.buildId) - Number(a.buildId),
   )
 }

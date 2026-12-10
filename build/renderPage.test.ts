@@ -53,6 +53,14 @@ describe('renderPage', () => {
     expect(attr(html, CANONICAL)).toBe('https://example.test/')
   })
 
+  it('入口の title は、渡されたものを使う', () => {
+    const html = renderPage(TEMPLATE, page({ path: '', title: undefined }), {
+      ...OPTIONS,
+      homeTitle: 'サイト名 - 説明',
+    })
+    expect(attr(html, TITLE)).toBe('サイト名 - 説明')
+  })
+
   it('改行をまたぐ meta の content も差し替える', () => {
     expect(attr(renderPage(TEMPLATE, page(), OPTIONS), DESCRIPTION)).toBe('お酒の説明')
   })

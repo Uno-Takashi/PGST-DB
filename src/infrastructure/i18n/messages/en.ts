@@ -15,7 +15,6 @@ export const en: Record<MessageKey, string> = {
   'nav.tier': 'Tier list maker',
   'nav.menu': 'Menu',
   'nav.version': 'Game version',
-  'nav.version.updated': 'Data from the build released on {date}',
   'nav.language': 'Language',
   'nav.skip': 'Skip to content',
 

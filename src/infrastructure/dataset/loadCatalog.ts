@@ -1,8 +1,8 @@
 /**
  * dataset/<バージョン>/ の YAML をビルド時に取り込み、カタログを組み立てる。
- * 静的なサイトなので実行時には取りに行かず、文字列としてバンドルに含める。
+ * 静的なサイトなので実行時には取りに行かない。YAML はビルド時に解釈され
+ * (vite.config.ts の `datasetYaml`)、ここには解釈済みの値が届く。
  */
-import { parse } from 'yaml'
 import { type Catalog, validateCatalog } from '@/domain/Catalog'
 import type { RawDrinks, RawFamRules, RawSouls, RawTricks } from './rawTypes'
 import { toCatalog } from './toCatalog'
@@ -15,10 +15,9 @@ export const DATASET_FILES = {
 } as const
 
 /** dataset/ の YAML をパスごとに引ける形。CI の検証もこれを使う。 */
-export const datasetSources: Readonly<Record<string, string>> = import.meta.glob(
+export const datasetSources: Readonly<Record<string, unknown>> = import.meta.glob(
   '/dataset/*/*.yaml',
   {
-    query: '?raw',
     import: 'default',
     eager: true,
   },
@@ -26,13 +25,8 @@ export const datasetSources: Readonly<Record<string, string>> = import.meta.glob
 
 export function parseSource<T>(version: string, file: string): T {
   const path = `/dataset/${version}/${file}`
-  const source = datasetSources[path]
-  if (source === undefined) throw new Error(`${path} が見つかりません`)
-  try {
-    return parse(source) as T
-  } catch (cause) {
-    throw new Error(`${path} の YAML を解釈できませんでした: ${String(cause)}`, { cause })
-  }
+  if (!(path in datasetSources)) throw new Error(`${path} が見つかりません`)
+  return datasetSources[path] as T
 }
 
 const cache = new Map<string, Catalog>()

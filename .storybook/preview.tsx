@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/react-vite'
-// Tailwind CSS + HeroUI のスタイルを Storybook 全体に適用する
+// Tailwind CSS のスタイルを Storybook 全体に適用する
 import '../src/index.css'
 import { fixtureCatalog, fixtureTerms } from '../src/fixtures/catalog'
 import { EMPTY_MANIFEST } from '../src/infrastructure/images/gameImages'

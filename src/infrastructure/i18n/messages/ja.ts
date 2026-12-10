@@ -16,7 +16,6 @@ export const ja = {
   'nav.tier': 'Tier 表作成',
   'nav.menu': 'メニュー',
   'nav.version': 'ゲームのバージョン',
-  'nav.version.updated': '{date} 配信のビルドのデータ',
   'nav.language': '表示言語',
   'nav.skip': '本文へ移動',
 

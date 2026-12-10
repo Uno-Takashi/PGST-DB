@@ -68,7 +68,6 @@ export function TierZone({
         <button
           type="button"
           aria-label={receiveLabel}
-          title={receiveLabel}
           onClick={(event) => {
             event.stopPropagation()
             onReceiveSelected()

@@ -15,7 +15,7 @@ export function SearchInput({
 }) {
   const id = useId()
   return (
-    <div className="glass-card flex items-center gap-2 rounded-full px-4 py-2 transition focus-within:border-gold/60 focus-within:shadow-[0_0_0_4px_rgb(242_193_78/0.12)]">
+    <search className="glass-card flex items-center gap-2 rounded-full px-4 py-2 transition focus-within:border-gold/60 focus-within:shadow-[0_0_0_4px_rgb(242_193_78/0.12)]">
       <LuSearch aria-hidden className="text-muted shrink-0" />
       <label htmlFor={id} className="sr-only">
         {label}
@@ -28,6 +28,6 @@ export function SearchInput({
         placeholder={placeholder}
         className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-white/35"
       />
-    </div>
+    </search>
   )
 }

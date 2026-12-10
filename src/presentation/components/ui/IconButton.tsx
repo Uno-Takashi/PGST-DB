@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 
-/** アイコンだけのボタン。名前は読み上げとツールチップに出す。 */
+/** アイコンだけのボタン。名前は読み上げに出す (title のツールチップはキーボードやタッチで読めないので使わない)。 */
 export function IconButton({
   label,
   onClick,
@@ -19,7 +19,6 @@ export function IconButton({
     <motion.button
       type="button"
       aria-label={label}
-      title={label}
       onClick={onClick}
       disabled={disabled}
       whileTap={disabled ? undefined : { scale: 0.85 }}
