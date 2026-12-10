@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  ホーム画面などに出すアイコン (public/icon-*.png、apple-touch-icon.png) の元。
+  画面いっぱいにロゴを描くので、撮る大きさを変えればどの大きさにもなる。
+  角は OS が丸めるので、地は四角く塗りつぶす。
+-->
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: #160c1b;
+      }
+      svg {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff8a3d" />
+          <stop offset="1" stop-color="#ff3d6e" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" fill="#160c1b" />
+      <path
+        d="M18 14h28l-4 36a4 4 0 0 1-4 3.5H26a4 4 0 0 1-4-3.5z"
+        fill="none"
+        stroke="#f2c14e"
+        stroke-width="3"
+      />
+      <path d="M20.6 30h22.8l-2.4 19.4a2 2 0 0 1-2 1.6H25a2 2 0 0 1-2-1.6z" fill="url(#g)" />
+      <path d="M24 14l-3-6M40 14l3-6" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  </body>
+</html>

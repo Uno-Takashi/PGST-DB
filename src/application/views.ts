@@ -126,7 +126,7 @@ export type SoulGroup = {
 /** 魂を系統ごとにまとめる。七つの大罪が先。 */
 export function soulGroups(catalog: Catalog, terms: GameTerms, query: string): SoulGroup[] {
   const groups = new Map<string, SoulView[]>()
-  const sorted = [...catalog.souls].sort(compareSouls)
+  const sorted = catalog.souls.toSorted(compareSouls)
   for (const soul of sorted) {
     const view: SoulView = {
       ...soul,

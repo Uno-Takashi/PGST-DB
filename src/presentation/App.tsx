@@ -1,22 +1,38 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useMemo } from 'react'
+import { lazy, Suspense, useMemo } from 'react'
 import { findTrickView, trickViews } from '@/application/views'
 import { AppFooter } from '@/presentation/components/app/AppFooter'
 import { AppHeader } from '@/presentation/components/app/AppHeader'
 import { BarAmbience } from '@/presentation/components/app/BarAmbience'
 import { usePageTitle } from '@/presentation/hooks/usePageTitle'
-import { DrinksPage } from '@/presentation/pages/DrinksPage'
-import { FamRulesPage } from '@/presentation/pages/FamRulesPage'
-import { GuidePage } from '@/presentation/pages/GuidePage'
 import { HomePage } from '@/presentation/pages/HomePage'
-import { NotFoundPage } from '@/presentation/pages/NotFoundPage'
-import { SoulsPage } from '@/presentation/pages/SoulsPage'
-import { TierPage } from '@/presentation/pages/TierPage'
-import { TricksPage } from '@/presentation/pages/TricksPage'
 import { useData } from '@/presentation/providers/DataContext'
 import { useI18n } from '@/presentation/providers/I18nContext'
 import { routePath, type Route } from '@/presentation/routing/routes'
 import { useRoute } from '@/presentation/routing/useRoute'
+
+// 入口以外のページは、開いたときに取りに行く (最初に送る量を減らす)
+const DrinksPage = lazy(() =>
+  import('@/presentation/pages/DrinksPage').then((m) => ({ default: m.DrinksPage })),
+)
+const TricksPage = lazy(() =>
+  import('@/presentation/pages/TricksPage').then((m) => ({ default: m.TricksPage })),
+)
+const TierPage = lazy(() =>
+  import('@/presentation/pages/TierPage').then((m) => ({ default: m.TierPage })),
+)
+const FamRulesPage = lazy(() =>
+  import('@/presentation/pages/FamRulesPage').then((m) => ({ default: m.FamRulesPage })),
+)
+const SoulsPage = lazy(() =>
+  import('@/presentation/pages/SoulsPage').then((m) => ({ default: m.SoulsPage })),
+)
+const GuidePage = lazy(() =>
+  import('@/presentation/pages/GuidePage').then((m) => ({ default: m.GuidePage })),
+)
+const NotFoundPage = lazy(() =>
+  import('@/presentation/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+)
 
 function CurrentPage({ route }: { route: Route }) {
   switch (route.page) {
@@ -81,8 +97,9 @@ export function App() {
   const { route } = useRoute()
   const meta = useRouteMeta(route)
   usePageTitle(
+    // 入口のページは、サイト名だけだと何のサイトか伝わらないので、ゲームの名前を添える
     meta.title,
-    t('app.title'),
+    route.page === 'home' ? `${t('app.title')} - ${t('app.subtitle')}` : t('app.title'),
     route.page === 'notFound'
       ? undefined
       : {
@@ -110,7 +127,10 @@ export function App() {
             exit={{ opacity: 0, y: -12, filter: 'blur(6px)' }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
           >
-            <CurrentPage route={route} />
+            {/* 取りに行っている間は何も出さない (一瞬なので、読み込み中の表示を挟むとかえってちらつく) */}
+            <Suspense fallback={null}>
+              <CurrentPage route={route} />
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>

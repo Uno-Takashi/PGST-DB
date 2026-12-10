@@ -10,7 +10,6 @@ export function AppFooter() {
         className="shrink-0 rounded-full p-2 text-2xl transition hover:bg-white/10 hover:text-white"
         href="https://github.com/Uno-Takashi/PGST-DB"
         aria-label={t('footer.source')}
-        title={t('footer.source')}
       >
         <FaGithub aria-hidden />
       </a>

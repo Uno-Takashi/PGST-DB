@@ -63,7 +63,7 @@ export function HomePage() {
     const rest = sources.filter((_, i) => i !== far)
     return [sources[far] ?? null, rest[Math.floor(seeds[1] * rest.length)] ?? null]
   }, [catalog, image, seeds])
-  const strongest = [...catalog.drinks].sort((a, b) => b.alcohol - a.alcohol)[0]
+  const strongest = catalog.drinks.toSorted((a, b) => b.alcohol - a.alcohol)[0]
   const tricks = catalog.tricks.filter((tr) => !tr.derived).length
 
   const counts = [
@@ -82,7 +82,9 @@ export function HomePage() {
           style={{ y: yFar }}
           className="absolute top-8 right-2 -z-10 hidden w-24 opacity-40 blur-[1px] md:block"
         >
-          {farBottle ? <img src={farBottle} alt="" className="animate-bob" /> : null}
+          {farBottle ? (
+            <img src={farBottle} alt="" decoding="async" className="animate-bob" />
+          ) : null}
         </motion.div>
         <motion.div
           aria-hidden
@@ -90,7 +92,12 @@ export function HomePage() {
           className="absolute right-28 bottom-0 -z-10 hidden w-28 opacity-60 md:block"
         >
           {nearBottle ? (
-            <img src={nearBottle} alt="" className="animate-bob [animation-delay:-2s]" />
+            <img
+              src={nearBottle}
+              alt=""
+              decoding="async"
+              className="animate-bob [animation-delay:-2s]"
+            />
           ) : null}
         </motion.div>
 

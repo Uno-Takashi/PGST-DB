@@ -1,6 +1,4 @@
-/* インポート順は必ず tailwindcss が先。逆にすると HeroUI のトークンが上書きされる。 */
 @import 'tailwindcss';
-@import '@heroui/styles';
 
 @theme {
   /* 悪魔のバーの色。夜の紫の地に、赤い酒と金のふち。 */
@@ -124,7 +122,63 @@
   }
 }
 
+/*
+ * モーダル (<dialog>)。開くときは下から浮かび、閉じるときは沈む。
+ * 最前面の層 (top layer) への出入りを動かすには、display と overlay も離散的に遷移させ、
+ * 開いた瞬間の値を @starting-style で与える。対応していないブラウザでは、動かずに出入りする。
+ */
+.modal {
+  opacity: 0;
+  translate: 0 3rem;
+  scale: 0.97;
+  transition:
+    opacity 0.22s ease-out,
+    translate 0.22s ease-out,
+    scale 0.22s ease-out,
+    overlay 0.22s allow-discrete,
+    display 0.22s allow-discrete;
+}
+.modal[open] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 3rem;
+    scale: 0.97;
+  }
+}
+.modal::backdrop {
+  background-color: rgb(0 0 0 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 0.22s ease-out,
+    backdrop-filter 0.22s ease-out,
+    overlay 0.22s allow-discrete,
+    display 0.22s allow-discrete;
+}
+.modal[open]::backdrop {
+  background-color: rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(12px);
+
+  @starting-style {
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* モーダルが開いている間は、背面をスクロールさせない */
+:root:has(.modal[open]) {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal::backdrop {
+    transition: none;
+  }
+
   .gilded,
   .animate-smoke,
   .animate-bob,

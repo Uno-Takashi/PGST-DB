@@ -1,0 +1,16 @@
+{
+  "name": "PGST DB - PUKEY GODDESS SHOT TRICK データベース",
+  "short_name": "PGST DB",
+  "description": "PUKEY GODDESS SHOT TRICK のお酒・酩酊トリック・ファムトリック・魂をまとめた、非公式のデータベース。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0610",
+  "theme_color": "#0c0610",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

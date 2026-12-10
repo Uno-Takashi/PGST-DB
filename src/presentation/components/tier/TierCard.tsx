@@ -72,6 +72,10 @@ export function TierCard({
             <img
               src={card.src}
               alt=""
+              width={267}
+              height={480}
+              loading="lazy"
+              decoding="async"
               draggable={false}
               className="aspect-[267/480] w-full rounded-lg object-cover shadow-lg"
             />
