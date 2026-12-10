@@ -39,7 +39,7 @@
     soul: SOULS_UNIQUE_PRIDE01
 - id: 9 # ピューキーキス
   special: true
-  required: ['max-4', 'max-3', 'max-2', null]
+  required: ['max-4', 'max-3', 'max-2', 'max-1']
   unlock:
     soul: SOULS_UNIQUE_LUST01
     overkill: true

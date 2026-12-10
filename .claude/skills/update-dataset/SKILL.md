@@ -18,7 +18,8 @@ description: ゲーム (PUKEY GODDESS SHOT TRICK) からデータを取り出し
 - 隣に `../PGST_Stats` があり、`tools/asset-extract` がある (.NET 10 で動く取り出しツール)
 - 環境変数 `OODLE_DLL` が `oo2core_*_win64.dll` を指している。
   pak は Oodle で圧縮されていて、この DLL がないと読めない。DLL は配布できないものなので、
-  **ネットから拾ってこない。** 利用者に場所を尋ねる
+  **ネットから拾ってこない。** 利用者に場所を尋ねる。Steam に入っているほかの Unreal Engine 製のゲームに
+  あることが多い (別ドライブのライブラリも `steamapps/libraryfolders.vdf` から探す)
 
 ## 手順
 
