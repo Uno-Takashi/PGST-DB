@@ -112,7 +112,8 @@ export const ja = {
   'tier.boardTitle': '表のタイトル',
   'tier.boardTitle.placeholder': 'タイトルを付ける (例: 濃いめ攻略 Tier)',
   'tier.unranked': '未分類',
-  'tier.hint': 'カードをドラッグするか、カードを押してから置きたい段を押すと動かせます。',
+  'tier.hint':
+    'カードをドラッグするか、カードを押してから置きたい段を押すと動かせます。カードに重ねると効果が出ます。',
   'tier.selected': '{name} を選択中。置きたい段を押してください。',
   'tier.dropHere': 'ここにカードを置く',
   'tier.card.select': '{name} を選ぶ',
@@ -124,7 +125,17 @@ export const ja = {
   'tier.row.remove': '{label} の段を消す',
   'tier.row.add': '段を足す',
   'tier.row.new': '新',
-  'tier.level': 'カードの絵の Lv',
+  'tier.level': 'カードの Lv',
+  'tier.mode': '表の種類',
+  'tier.mode.rank': 'トリックごと',
+  'tier.mode.all': 'Lv ごと (全 Lv)',
+  'tier.mode.rank.desc':
+    'トリック 1 つにつきカード 1 枚。Lv を切り替えると、その Lv の絵と効果になります。',
+  'tier.mode.all.desc':
+    'Lv 1〜MAX をそれぞれ別のカードとして並べます。トリックごとの表とは別に保存されます。',
+  'tier.pool.level': '未分類に出す Lv',
+  'tier.pool.all': 'すべて',
+  'tier.card.noEffect': '効果の文がありません。',
   'tier.clear': 'カードを未分類に戻す',
   'tier.reset': '最初の状態に戻す',
   'tier.clear.confirm': '並べたカードをすべて未分類に戻しますか？',

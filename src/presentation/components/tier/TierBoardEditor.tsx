@@ -1,10 +1,12 @@
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
+import { useEffect, useId, useState } from 'react'
 import { LuArrowDown, LuArrowUp, LuPalette, LuTrash2 } from 'react-icons/lu'
 import { MAX_LABEL, rowOf, TIER_COLORS, unrankedKeys, type TierBoard } from '@/application/tierList'
 import { IconButton } from '@/presentation/components/ui/IconButton'
 import { useI18n } from '@/presentation/providers/I18nContext'
 import { TierCard } from './TierCard'
 import type { TierCardData } from './tierCardData'
+import { TierTooltip } from './TierTooltip'
 import { TierZone } from './TierZone'
 
 /**
@@ -12,10 +14,13 @@ import { TierZone } from './TierZone'
  *
  * カードの動かし方は 2 通り: ドラッグして落とす / 押して選んでから置きたい段を押す。
  * 後者はタッチ操作とキーボードのため (HTML のドラッグはタッチでは動かない)。
+ *
+ * カードに重ねると (またはフォーカスすると) 効果の説明が出る。
  */
 export function TierBoardEditor({
   board,
   cards,
+  inPool,
   selected,
   onSelect,
   onMove,
@@ -27,6 +32,8 @@ export function TierBoardEditor({
   board: TierBoard
   /** すべてのカード。未分類はこの順に並ぶ。 */
   cards: readonly TierCardData[]
+  /** 未分類の置き場に出すカードを絞る (段に置いたカードには効かない)。 */
+  inPool?: (card: TierCardData) => boolean
   selected: string | null
   onSelect: (key: string | null) => void
   /** カードを段へ動かす。`to` が null なら未分類へ。`index` はその段の中での位置。 */
@@ -40,20 +47,46 @@ export function TierBoardEditor({
   const byKey = new Map(cards.map((card) => [card.key, card]))
   const pool = unrankedKeys(
     board,
-    cards.map((c) => c.key),
+    cards.filter((card) => inPool?.(card) ?? true).map((c) => c.key),
   )
+  const tooltipId = useId()
+  const [tip, setTip] = useState<{ key: string; anchor: DOMRect } | null>(null)
+  const tipCard = tip ? byKey.get(tip.key) : undefined
+
+  // 重ねたままスクロールするとカードが説明の下から動いてしまうので、動いたら閉じる
+  useEffect(() => {
+    if (tip === null) return
+    const close = () => setTip(null)
+    window.addEventListener('scroll', close, { capture: true, passive: true })
+    window.addEventListener('resize', close)
+    return () => {
+      window.removeEventListener('scroll', close, { capture: true })
+      window.removeEventListener('resize', close)
+    }
+  }, [tip])
+
+  function hover(key: string, element: HTMLElement | null) {
+    if (element) setTip({ key, anchor: element.getBoundingClientRect() })
+    // 別のカードへ移った後に届いた「外れた」で、次の説明を消さない
+    else setTip((current) => (current?.key === key ? null : current))
+  }
+  /** カードを動かす。動いたカードの説明は、元の場所に残るので閉じる。 */
+  function move(key: string, to: string | null, index?: number) {
+    setTip(null)
+    onMove(key, to, index)
+  }
   const selectedRow = selected === null ? null : rowOf(board, selected)
 
   /** 落とされたカードを、的のカードの前に入れる。 */
   function dropOnCard(dragged: string, target: string) {
     if (dragged === target || !byKey.has(dragged)) return
     const to = rowOf(board, target)
-    if (to === null) return onMove(dragged, null)
+    if (to === null) return move(dragged, null)
     const keys = board.rows.find((r) => r.id === to)?.keys.filter((k) => k !== dragged) ?? []
-    onMove(dragged, to, keys.indexOf(target))
+    move(dragged, to, keys.indexOf(target))
   }
   function dropOnZone(dragged: string, to: string | null) {
-    if (byKey.has(dragged)) onMove(dragged, to)
+    if (byKey.has(dragged)) move(dragged, to)
   }
   function renderCards(keys: readonly string[]) {
     return keys.map((key) => {
@@ -63,6 +96,8 @@ export function TierBoardEditor({
           key={key}
           card={card}
           selected={selected === key}
+          describedBy={tip?.key === key ? tooltipId : undefined}
+          onHover={hover}
           onSelect={(k) => onSelect(selected === k ? null : k)}
           onDropCard={dropOnCard}
         />
@@ -104,7 +139,7 @@ export function TierBoardEditor({
                   empty={row.keys.length === 0 ? t('tier.dropHere') : null}
                   canReceive={selected !== null && selectedRow !== row.id}
                   receiveLabel={t('tier.row.moveHere', { label: row.label })}
-                  onReceiveSelected={() => selected !== null && onMove(selected, row.id)}
+                  onReceiveSelected={() => selected !== null && move(selected, row.id)}
                   onDropCard={(dragged) => dropOnZone(dragged, row.id)}
                 >
                   {renderCards(row.keys)}
@@ -154,13 +189,15 @@ export function TierBoardEditor({
           empty={null}
           canReceive={selected !== null && selectedRow !== null}
           receiveLabel={t('tier.row.moveHere', { label: t('tier.unranked') })}
-          onReceiveSelected={() => selected !== null && onMove(selected, null)}
+          onReceiveSelected={() => selected !== null && move(selected, null)}
           onDropCard={(dragged) => dropOnZone(dragged, null)}
           scroll
         >
           {renderCards(pool)}
         </TierZone>
       </section>
+
+      {tip && tipCard ? <TierTooltip id={tooltipId} card={tipCard} anchor={tip.anchor} /> : null}
     </LayoutGroup>
   )
 }

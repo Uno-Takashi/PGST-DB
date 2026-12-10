@@ -58,7 +58,7 @@ export function TierZone({
       onDragLeave={onDragLeave}
       onDrop={onDrop}
       onClick={canReceive ? onReceiveSelected : undefined}
-      className={`flex min-h-[6.75rem] flex-1 items-start gap-2 p-2 transition-colors sm:min-h-[8.25rem] ${scroll ? 'overflow-x-auto' : 'flex-wrap content-start'} ${over ? 'bg-gold/15' : ''} ${canReceive ? 'cursor-pointer hover:bg-white/5' : ''}`}
+      className={`flex min-h-[9rem] flex-1 items-start gap-2 p-2 transition-colors sm:min-h-[11rem] ${scroll ? 'overflow-x-auto' : 'flex-wrap content-start'} ${over ? 'bg-gold/15' : ''} ${canReceive ? 'cursor-pointer hover:bg-white/5' : ''}`}
     >
       {children}
       {empty !== null && !canReceive ? (
@@ -73,7 +73,7 @@ export function TierZone({
             event.stopPropagation()
             onReceiveSelected()
           }}
-          className="flex aspect-[267/480] w-12 shrink-0 animate-pulse items-center justify-center rounded-lg border-2 border-dashed border-gold/60 text-xl text-gold sm:w-16"
+          className="flex aspect-[267/480] w-14 shrink-0 animate-pulse items-center justify-center rounded-lg border-2 border-dashed border-gold/60 text-xl text-gold sm:w-[4.5rem]"
         >
           <LuPlus aria-hidden />
         </button>

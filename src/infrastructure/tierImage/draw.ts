@@ -11,6 +11,7 @@ const COLORS = {
   muted: '#bba6b8',
   labelText: '#160c1b',
   tile: '#2a1736',
+  gold: '#f2c14e',
 }
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
@@ -165,6 +166,20 @@ export async function renderTierImage(input: TierImageInput): Promise<Blob> {
         for (const [i, line] of lines.entries()) ctx.fillText(line, box.x + box.w / 2, top + i * 18)
       }
       ctx.restore()
+      if (card.badge) {
+        ctx.font = `800 12px ${FONT}`
+        const badge = {
+          x: box.x + 4,
+          y: box.y + 4,
+          w: ctx.measureText(card.badge).width + 10,
+          h: 18,
+        }
+        ctx.fillStyle = 'rgba(0,0,0,0.82)'
+        roundRect(ctx, badge, 6)
+        ctx.fill()
+        ctx.fillStyle = COLORS.gold
+        ctx.fillText(card.badge, badge.x + badge.w / 2, badge.y + badge.h / 2 + 1)
+      }
       if (image) {
         ctx.fillStyle = COLORS.muted
         ctx.font = `600 12px ${FONT}`

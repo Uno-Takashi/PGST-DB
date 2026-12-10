@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { GiPodium } from 'react-icons/gi'
 import { LuDownload, LuEraser, LuLink, LuPlus, LuRotateCcw } from 'react-icons/lu'
+import { tierCards, TIER_MODES, type TierMode } from '@/application/tierCards'
 import {
   addRow,
   clearCards,
@@ -17,13 +18,18 @@ import {
   updateRow,
 } from '@/application/tierList'
 import { trickViews } from '@/application/views'
-import { RANK_COUNT, rankLabel } from '@/domain/Trick'
+import { formatRequired, RANK_COUNT, rankLabel } from '@/domain/Trick'
 import { downloadBlob, renderTierImage } from '@/infrastructure/tierImage/draw'
 import { TierBoardEditor } from '@/presentation/components/tier/TierBoardEditor'
 import type { TierCardData } from '@/presentation/components/tier/tierCardData'
 import { PageHeader } from '@/presentation/components/ui/PageHeader'
 import { Segmented } from '@/presentation/components/ui/Segmented'
-import { SHARE_PARAM, useTierBoard } from '@/presentation/hooks/useTierBoard'
+import {
+  initialTierMode,
+  rememberTierMode,
+  SHARE_PARAMS,
+  useTierBoard,
+} from '@/presentation/hooks/useTierBoard'
 import { useData } from '@/presentation/providers/DataContext'
 import { useI18n } from '@/presentation/providers/I18nContext'
 import { hrefOf } from '@/presentation/routing/useRoute'
@@ -57,11 +63,33 @@ function ToolButton({
   )
 }
 
-/** 酩酊トリックの Tier 表。利用者が自由に並べ、段を作り替え、画像やリンクにして持ち出せる。 */
+/**
+ * 酩酊トリックの Tier 表。利用者が自由に並べ、段を作り替え、画像やリンクにして持ち出せる。
+ * 表は 2 種類あり (トリックごと / Lv ごと)、別々に保存する。
+ */
 export function TierPage() {
+  const [mode, setMode] = useState<TierMode>(initialTierMode)
+  // 種類ごとに並べるカードも保存先も違うので、切り替えたら中身を作り直す
+  return (
+    <TierWorkspace
+      key={mode}
+      mode={mode}
+      onMode={(next) => {
+        rememberTierMode(next)
+        setMode(next)
+      }}
+    />
+  )
+}
+
+/** Lv の絞り込みで「すべて」を表す値。 */
+const ALL_LEVELS = -1
+
+function TierWorkspace({ mode, onMode }: { mode: TierMode; onMode: (mode: TierMode) => void }) {
   const { t, terms } = useI18n()
   const { catalog, image } = useData()
-  const [rank, setRank] = useState(0)
+  // トリックごとの表では見せる Lv、Lv ごとの表では未分類に出す Lv (最初はすべて)
+  const [rank, setRank] = useState(mode === 'all' ? ALL_LEVELS : 0)
   const [selected, setSelected] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -70,26 +98,31 @@ export function TierPage() {
     () => trickViews(catalog, terms, { query: '', filter: 'all' }),
     [catalog, terms],
   )
-  const keys = useMemo(() => views.map((v) => v.key), [views])
-  const { board, shared, update } = useTierBoard(keys)
+  const infos = useMemo(() => tierCards(views, mode, Math.max(rank, 0)), [views, mode, rank])
+  // キーは Lv の選び方に依らない (トリックごとの表ではトリックのキーのまま)
+  const keys = useMemo(() => tierCards(views, mode, 0).map((c) => c.key), [views, mode])
+  const { board, shared, update } = useTierBoard(keys, mode)
 
-  // 派生カードは Lv ごとに別の絵 (別の ID) を持つので、選んだ Lv に近いものを出す
   const cards = useMemo<TierCardData[]>(
     () =>
-      views.map((view) => {
-        const member = view.family
-          ? (view.members[Math.min(rank, view.members.length - 1)] ?? view.trick)
-          : view.trick
-        return {
-          key: view.key,
-          name: view.name,
-          src: view.family
-            ? image('tricks', member.id)
-            : (image('tricks', view.trick.id, rank) ?? image('tricks', view.trick.id)),
-        }
-      }),
-    [views, image, rank],
+      infos.map((info) => ({
+        key: info.key,
+        name: info.name,
+        // 派生カードは Lv ごとに別の ID の絵を持つ。ほかは同じ ID の Lv 違いの絵
+        src: info.derived
+          ? image('tricks', info.trickId)
+          : (image('tricks', info.trickId, info.rank) ?? image('tricks', info.trickId)),
+        level: info.level,
+        showLevel: mode === 'all',
+        description: info.description,
+        required:
+          info.required === undefined
+            ? null
+            : formatRequired(info.required, (n) => t('tricks.maxMinus', { n })),
+      })),
+    [infos, image, mode, t],
   )
+  const levelOf = useMemo(() => new Map(infos.map((info) => [info.key, info.rank])), [infos])
 
   // お知らせは少し出して消す
   useEffect(() => {
@@ -108,7 +141,7 @@ export function TierPage() {
 
   async function share() {
     const url = new URL(hrefOf({ page: 'tier' }), window.location.origin)
-    url.searchParams.set(SHARE_PARAM, encodeBoard(board))
+    url.searchParams.set(SHARE_PARAMS[mode], encodeBoard(board))
     try {
       await navigator.clipboard.writeText(url.toString())
       setNotice(t('tier.share.copied'))
@@ -129,11 +162,19 @@ export function TierPage() {
           color: TIER_COLORS[row.color] ?? TIER_COLORS[0],
           cards: row.keys.flatMap((key) => {
             const card = byKey.get(key)
-            return card ? [{ name: card.name, src: card.src }] : []
+            return card
+              ? [
+                  {
+                    name: card.name,
+                    src: card.src,
+                    ...(card.showLevel ? { badge: `Lv ${card.level}` } : {}),
+                  },
+                ]
+              : []
           }),
         })),
       })
-      downloadBlob(blob, 'pgst-tier.png')
+      downloadBlob(blob, mode === 'all' ? 'pgst-tier-levels.png' : 'pgst-tier.png')
     } catch {
       setNotice(t('tier.download.failed'))
     } finally {
@@ -141,11 +182,26 @@ export function TierPage() {
     }
   }
 
-  const selectedName = cards.find((c) => c.key === selected)?.name
+  const selectedCard = cards.find((c) => c.key === selected)
+  const selectedName =
+    selectedCard === undefined
+      ? undefined
+      : selectedCard.showLevel
+        ? `${selectedCard.name} Lv ${selectedCard.level}`
+        : selectedCard.name
 
   return (
     <>
       <PageHeader title={t('tier.title')} lead={t('tier.lead')} icon={<GiPodium />}>
+        <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-1.5">
+          <Segmented
+            label={t('tier.mode')}
+            value={mode}
+            onChange={onMode}
+            options={TIER_MODES.map((value) => ({ value, label: t(`tier.mode.${value}`) }))}
+          />
+          <p className="text-muted text-xs">{t(`tier.mode.${mode}.desc`)}</p>
+        </div>
         <ToolButton primary onClick={() => void download()} disabled={busy} icon={<LuDownload />}>
           {busy ? t('tier.download.busy') : t('tier.download')}
         </ToolButton>
@@ -171,15 +227,23 @@ export function TierPage() {
         >
           {t('tier.reset')}
         </ToolButton>
-        <Segmented
-          label={t('tier.level')}
-          value={String(rank)}
-          onChange={(value) => setRank(Number(value))}
-          options={Array.from({ length: RANK_COUNT }, (_, i) => ({
-            value: String(i),
-            label: `Lv ${rankLabel(i)}`,
-          }))}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-muted text-xs font-semibold">
+            {t(mode === 'all' ? 'tier.pool.level' : 'tier.level')}
+          </span>
+          <Segmented
+            label={t(mode === 'all' ? 'tier.pool.level' : 'tier.level')}
+            value={String(rank)}
+            onChange={(value) => setRank(Number(value))}
+            options={[
+              ...(mode === 'all' ? [{ value: String(ALL_LEVELS), label: t('tier.pool.all') }] : []),
+              ...Array.from({ length: RANK_COUNT }, (_, i) => ({
+                value: String(i),
+                label: `Lv ${rankLabel(i)}`,
+              })),
+            ]}
+          />
+        </div>
       </PageHeader>
 
       <input
@@ -202,6 +266,11 @@ export function TierPage() {
       <TierBoardEditor
         board={board}
         cards={cards}
+        inPool={
+          mode === 'all' && rank !== ALL_LEVELS
+            ? (card) => levelOf.get(card.key) === rank
+            : undefined
+        }
         selected={selected}
         onSelect={setSelected}
         onMove={move}

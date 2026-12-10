@@ -115,7 +115,8 @@ export const en: Record<MessageKey, string> = {
   'tier.boardTitle': 'Title of the list',
   'tier.boardTitle.placeholder': 'Give it a title (e.g. Strong-mode tiers)',
   'tier.unranked': 'Unranked',
-  'tier.hint': 'Drag a card, or tap a card and then tap the tier you want it in.',
+  'tier.hint':
+    'Drag a card, or tap a card and then tap the tier you want it in. Hover a card to read its effect.',
   'tier.selected': '{name} selected. Tap the tier to put it in.',
   'tier.dropHere': 'Drop cards here',
   'tier.card.select': 'Select {name}',
@@ -127,7 +128,17 @@ export const en: Record<MessageKey, string> = {
   'tier.row.remove': 'Remove tier {label}',
   'tier.row.add': 'Add a tier',
   'tier.row.new': 'New',
-  'tier.level': 'Card art level',
+  'tier.level': 'Card level',
+  'tier.mode': 'Kind of list',
+  'tier.mode.rank': 'Per trick',
+  'tier.mode.all': 'Per level (all Lv)',
+  'tier.mode.rank.desc':
+    'One card per trick. Switching the level shows the art and effect of that level.',
+  'tier.mode.all.desc':
+    'Lv 1 to MAX are separate cards. This list is saved apart from the per-trick list.',
+  'tier.pool.level': 'Levels shown in unranked',
+  'tier.pool.all': 'All',
+  'tier.card.noEffect': 'No effect text.',
   'tier.clear': 'Send cards back to unranked',
   'tier.reset': 'Reset everything',
   'tier.clear.confirm': 'Send every card back to unranked?',

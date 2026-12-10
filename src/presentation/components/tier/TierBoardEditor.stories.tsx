@@ -11,22 +11,39 @@ import {
 import { TierBoardEditor } from './TierBoardEditor'
 import type { TierCardData } from './tierCardData'
 
+function card(key: string, name: string, level = '1', showLevel = false): TierCardData {
+  return {
+    key,
+    name,
+    src: null,
+    level,
+    showLevel,
+    description: `${name} の効果の説明。Lv ${level} での内容がここに出る。`,
+    required: level === 'MAX' ? '上限 − 1' : '3',
+  }
+}
+
 const CARDS: TierCardData[] = [
-  { key: '1', name: 'チェック', src: null },
-  { key: '4', name: '悪魔の祝福', src: null },
-  { key: '9', name: 'ピューキーキス', src: null },
-  { key: 'demon-liver', name: '悪魔の肝臓', src: null },
-  { key: 'long', name: 'とても長い名前のカード', src: null },
+  card('1', 'チェック'),
+  card('4', '悪魔の祝福'),
+  card('9', 'ピューキーキス'),
+  card('demon-liver', '悪魔の肝臓'),
+  card('long', 'とても長い名前のカード'),
 ]
 
+/** Lv ごとに 1 枚ずつ並べる表のカード。 */
+const LEVEL_CARDS: TierCardData[] = ['チェック', '悪魔の祝福'].flatMap((name, i) =>
+  ['1', '2', '3', 'MAX'].map((level, rank) => card(`${i}@${rank}`, name, level, true)),
+)
+
 /** 状態を持たせて、実際に動かせるようにする。 */
-function Playground({ initial }: { initial: TierBoard }) {
+function Playground({ initial, cards = CARDS }: { initial: TierBoard; cards?: TierCardData[] }) {
   const [board, setBoard] = useState(initial)
   const [selected, setSelected] = useState<string | null>(null)
   return (
     <TierBoardEditor
       board={board}
-      cards={CARDS}
+      cards={cards}
       selected={selected}
       onSelect={setSelected}
       onMove={(key, to, index) => {
@@ -48,6 +65,7 @@ function Playground({ initial }: { initial: TierBoard }) {
 
 /**
  * Tier 表の編集画面。カードはドラッグするか、押して選んでから置きたい段を押して動かす。
+ * カードに重ねると効果の説明が出る。
  * ゲームの画像はリポジトリにないので、ここでは名前の札で出る。
  */
 const meta = {
@@ -71,4 +89,9 @@ export const Ranked: Story = {
       { label: '使わない' },
     ),
   },
+}
+
+/** Lv ごとにカードを分けた表。絵の隅に Lv が出る。 */
+export const EveryLevel: Story = {
+  args: { initial: moveCard(defaultBoard(), '0@3', 'r0'), cards: LEVEL_CARDS },
 }

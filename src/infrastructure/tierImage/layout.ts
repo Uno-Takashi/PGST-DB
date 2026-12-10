@@ -9,6 +9,8 @@ export type TierImageCard = {
   readonly name: string
   /** カードの絵の URL。なければ名前だけの札を描く。 */
   readonly src: string | null
+  /** 絵の隅に入れる短い札 (例: Lv 2)。 */
+  readonly badge?: string
 }
 
 export type TierImageInput = {
