@@ -87,6 +87,10 @@ export const ja = {
 
   'guide.title': '遊び方',
   'guide.lead': '試合のルールと、ゲームの進み方をまとめています。',
+  'guide.steam.title': 'Steam で配信中',
+  'guide.steam.desc':
+    '悪魔のバーで、酔わせ合いのショット勝負。遊んでみたくなったら、ストアのページへ。',
+  'guide.steam.cta': 'Steam ストアで見る',
   'guide.match.title': '試合 (ショット勝負)',
   'guide.match.1': '相手は悪魔のバーテンダー、ファム・スール。毎ターン 3 つのグラスが並びます。',
   'guide.match.2': 'プレイヤーが 1 つ選んで飲み、ファムは残りから 1 つ飲みます。',

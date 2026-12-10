@@ -1,10 +1,15 @@
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
+import { FaSteam } from 'react-icons/fa'
 import { GiCandleFlame, GiGlassShot, GiScrollUnfurled, GiStairs } from 'react-icons/gi'
+import { LuExternalLink } from 'react-icons/lu'
 import type { MessageKey } from '@/infrastructure/i18n/messages'
 import { PageHeader } from '@/presentation/components/ui/PageHeader'
 import { Reveal, RevealItem } from '@/presentation/components/ui/Reveal'
 import { useI18n } from '@/presentation/providers/I18nContext'
+
+/** ゲームの Steam ストアのページ (AppID 4150720)。言語は Steam が利用者に合わせて選ぶ。 */
+const STEAM_STORE = 'https://store.steampowered.com/app/4150720/'
 
 const MATCH: readonly MessageKey[] = [
   'guide.match.1',
@@ -76,6 +81,32 @@ export function GuidePage() {
     <>
       <PageHeader title={t('guide.title')} lead={t('guide.lead')} icon={<GiScrollUnfurled />} />
       <Reveal className="grid gap-4 lg:grid-cols-2">
+        <RevealItem className="relative overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-br from-bar-velvet via-bar-ink to-bar-night p-6 lg:col-span-2">
+          {/* 右上の淡い光。Steam の札を目立たせる飾り */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -top-24 -right-16 size-64 rounded-full bg-[radial-gradient(circle,rgb(242_193_78/0.22),transparent_70%)]"
+          />
+          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+            <FaSteam aria-hidden className="size-14 shrink-0 text-white/90" />
+            <div className="flex-1">
+              <h2 className="font-display gilded text-xl font-bold">{t('guide.steam.title')}</h2>
+              <p className="text-muted mt-1 text-sm leading-relaxed">{t('guide.steam.desc')}</p>
+            </div>
+            <motion.a
+              href={STEAM_STORE}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-gradient-to-r from-gold to-ember px-5 py-2.5 text-sm font-bold whitespace-nowrap text-bar-night shadow-[0_8px_30px_-8px_rgb(242_193_78/0.6)] sm:self-auto"
+            >
+              <FaSteam aria-hidden />
+              {t('guide.steam.cta')}
+              <LuExternalLink aria-hidden className="opacity-70" />
+            </motion.a>
+          </div>
+        </RevealItem>
         <Section icon={<GiGlassShot />} title={t('guide.match.title')}>
           <Steps keys={MATCH} />
         </Section>
