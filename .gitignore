@@ -32,6 +32,3 @@ coverage
 
 # pnpm がワークスペース内に作るストア (node_modules と別ファイルシステムのとき)
 .pnpm-store
-
-# ゲームから取り出した画像。著作物なので入れない (scripts/sync-game-data.mjs で用意する)
-public/game/

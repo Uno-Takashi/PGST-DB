@@ -66,7 +66,7 @@ function Playground({ initial, cards = CARDS }: { initial: TierBoard; cards?: Ti
 /**
  * Tier 表の編集画面。カードはドラッグするか、押して選んでから置きたい段を押して動かす。
  * カードに重ねると効果の説明が出る。
- * ゲームの画像はリポジトリにないので、ここでは名前の札で出る。
+ * Storybook では画像なしに固定しているので、ここでは名前の札で出る。
  */
 const meta = {
   title: 'Tier/TierBoardEditor',

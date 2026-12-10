@@ -36,7 +36,6 @@ jobs:
       - name: Validate dataset
         run: pnpm run test:dataset
 
-      # ゲームの画像はリポジトリにないので、ここで作るサイトは画像なし (名前の札) になる
       - name: Build
         run: pnpm run build
 

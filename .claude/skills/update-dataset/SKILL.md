@@ -86,7 +86,7 @@ dotnet run -- dump "$game\Content\Paks" <一覧に出たパス> $env:TEMP\Mappin
 
 ### 4. 画像を取り出す
 
-画像は著作物なのでリポジトリには入れない。手元で見るためだけに置く。
+取り出した画像は `public/game/<ビルド ID>/` に写してコミットする (公開サイトでもそこから出す)。
 
 ```powershell
 dotnet run -- export "$game\Content\Paks" ..\..\frontend\public\game $env:TEMP\Mappings.usmap
