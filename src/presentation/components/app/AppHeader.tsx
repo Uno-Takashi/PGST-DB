@@ -18,14 +18,14 @@ export function AppHeader({ page }: { page: Page | 'notFound' }) {
 
   return (
     <motion.header
-      className={`sticky top-0 z-40 transition-[background,border,backdrop-filter] duration-300 ${scrolled ? 'border-b border-white/10 bg-bar-night/75 backdrop-blur-xl' : 'border-b border-transparent'}`}
+      className={`sticky top-0 z-40 transition-[background,border,backdrop-filter] duration-300 ${scrolled ? 'border-b border-white/10 bg-bar-night/85 backdrop-blur-xl' : 'border-b border-transparent'}`}
     >
       <div
         className={`mx-auto flex max-w-6xl items-center gap-4 px-4 transition-[padding] duration-300 ${scrolled ? 'py-2' : 'py-4'}`}
       >
         <NavLink
           to={{ page: 'home' }}
-          className="group flex items-center gap-2"
+          className="group flex shrink-0 items-center gap-2 whitespace-nowrap"
           onNavigate={() => setOpen(false)}
         >
           <motion.img
@@ -67,7 +67,7 @@ export function AppHeader({ page }: { page: Page | 'notFound' }) {
             })}
           </ul>
         </nav>
-        <div className="ml-auto lg:ml-0">
+        <div className="ml-auto min-w-0 lg:ml-0">
           <LanguageSelect />
         </div>
         <button

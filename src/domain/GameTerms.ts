@@ -20,3 +20,8 @@ export type GameTerms = {
 export function stripLevelSuffix(name: string): string {
   return name.replace(/\s*Lv\.?\s*(\d+|MAX)\s*$/i, '').trim()
 }
+
+/** 魂の名前の末尾の番号 (Ⅰ〜Ⅹ、言語によっては I〜X) を外す。系統の見出しに使う。 */
+export function stripNumeralSuffix(name: string): string {
+  return name.replace(/\s*[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\s*$|\s+[IVX]+\s*$/, '').trim()
+}

@@ -8,12 +8,15 @@ export function NavLink({
   children,
   className,
   onNavigate,
+  keepScroll,
   ...rest
 }: {
   to: Route
   children: ReactNode
   className?: string
   onNavigate?: () => void
+  /** 移ったあとも読んでいた位置を保つ (一覧の上に詳細を重ねるとき)。 */
+  keepScroll?: boolean
   'aria-current'?: 'page'
   'aria-label'?: string
 }) {
@@ -22,7 +25,7 @@ export function NavLink({
     if (event.defaultPrevented || event.button !== 0) return
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    navigate(to)
+    navigate(to, { keepScroll })
     onNavigate?.()
   }
   return (

@@ -1,0 +1,67 @@
+{
+  "name": "pgst-db",
+
+  // Ubuntu をベースにした Dev Container。言語ランタイムは Feature で追加する。
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "upgradePackages": true
+    },
+    // Node.js は Feature として導入する (pnpm は corepack 経由で有効化)
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "lts",
+      "installYarnUsingApt": false
+    },
+    "ghcr.io/devcontainers/features/github-cli:1.1.2": {}
+  },
+
+  "remoteUser": "vscode",
+
+  "remoteEnv": {
+    // gh の認証。ホスト側で設定しておく (`gh auth token` の値か PAT)。
+    // 空文字のときは gh から無視されるので、未設定でもコンテナは壊れない。
+    "GH_TOKEN": "${localEnv:GH_TOKEN}"
+  },
+
+  "containerEnv": {
+    "PNPM_HOME": "/home/vscode/.local/share/pnpm"
+  },
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  // Vite / Storybook
+  "forwardPorts": [5173, 6006],
+  "portsAttributes": {
+    "5173": { "label": "Vite dev server", "onAutoForward": "notify" },
+    "6006": { "label": "Storybook", "onAutoForward": "notify" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "oxc.oxc-vscode",
+        "bradlc.vscode-tailwindcss",
+        "vitest.explorer",
+        "eamodio.gitlens",
+        "github.vscode-pull-request-github",
+        "editorconfig.editorconfig"
+      ],
+      "settings": {
+        // フォーマットは oxfmt (Oxc 拡張が同梱) に統一する
+        "editor.defaultFormatter": "oxc.oxc-vscode",
+        "editor.formatOnSave": true,
+        "oxc.enable.oxfmt": true,
+        "oxc.fmt.experimental": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.oxc": "explicit"
+        },
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "files.eol": "\n",
+        "terminal.integrated.defaultProfile.linux": "zsh"
+      }
+    }
+  }
+}

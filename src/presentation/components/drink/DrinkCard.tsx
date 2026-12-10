@@ -8,7 +8,7 @@ import { Gauge } from '@/presentation/components/ui/Gauge'
 import { TiltCard } from '@/presentation/components/ui/TiltCard'
 
 /** 度数の区分ごとの色。 */
-export const BAND_STYLE: Record<AlcoholBand, { text: string; glow: string; bar: string }> = {
+const BAND_STYLE: Record<AlcoholBand, { text: string; glow: string; bar: string }> = {
   chaser: { text: 'text-chaser', glow: 'rgb(92 200 242 / 0.35)', bar: 'bg-chaser' },
   light: {
     text: 'text-absinthe',

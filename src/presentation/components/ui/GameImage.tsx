@@ -1,10 +1,12 @@
-import { motion } from 'motion/react'
 import { useState } from 'react'
 import { LuImageOff } from 'react-icons/lu'
 import { useI18n } from '@/presentation/providers/I18nContext'
 
 /**
- * ゲームから取り出した画像。読み込めたらふわっと出す。
+ * ゲームから取り出した画像。ふわっと出す。
+ *
+ * 出し方は CSS のアニメーションに任せる。読み込みの完了 (onLoad) を待って出す作りでは、
+ * 読み終えているのに見えないままの画像が出ることがあった。
  * 画像がない (取り出していない・読み込みに失敗した) ときは空の枠を出す。
  */
 export function GameImage({
@@ -21,7 +23,6 @@ export function GameImage({
 }) {
   const { t } = useI18n()
   const [failed, setFailed] = useState(false)
-  const [loaded, setLoaded] = useState(false)
 
   if (src === null || failed) {
     return (
@@ -35,18 +36,14 @@ export function GameImage({
   }
   return (
     <div className={`relative ${className ?? ''}`}>
-      <motion.img
+      <img
         src={src}
         alt={alt}
         loading="lazy"
         decoding="async"
         draggable={false}
-        onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
-        initial={false}
-        animate={loaded ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94 }}
-        transition={{ duration: 0.4 }}
-        className={`h-full w-full object-contain ${imgClassName ?? ''}`}
+        className={`animate-fade-in h-full w-full object-contain ${imgClassName ?? ''}`}
       />
     </div>
   )

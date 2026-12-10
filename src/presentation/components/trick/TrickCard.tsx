@@ -16,6 +16,7 @@ export function TrickCard({ view }: { view: TrickView }) {
     <TiltCard className="glass-card h-full rounded-3xl" glow="rgb(167 123 255 / 0.35)">
       <NavLink
         to={{ page: 'tricks', trick: view.key }}
+        keepScroll
         aria-label={t('tricks.open', { name: view.name })}
         className="flex h-full flex-col gap-3 p-4"
       >

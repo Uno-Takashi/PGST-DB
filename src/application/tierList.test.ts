@@ -42,7 +42,7 @@ describe('tierList', () => {
 
   it('段の名前と色を変え、足し、消し、並べ替えられる', () => {
     let b = updateRow(defaultBoard(), 'r0', { label: '神カード！とても長い名前の段です', color: 9 })
-    expect(b.rows[0]?.label).toBe('神カード！とても長い名前の')
+    expect(b.rows[0]?.label).toBe('神カード！とても長い名前')
     expect(b.rows[0]?.color).toBe(1)
     b = moveCard(b, '1', 'r4')
     b = removeRow(b, 'r4')

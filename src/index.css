@@ -30,6 +30,7 @@
   --animate-smoke: smoke 22s ease-in-out infinite alternate;
   --animate-shimmer: shimmer 3.2s linear infinite;
   --animate-bob: bob 4s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.45s ease-out both;
 
   @keyframes smoke {
     0% {
@@ -45,6 +46,12 @@
     }
     100% {
       background-position: 200% 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
     }
   }
   @keyframes bob {
@@ -120,7 +127,8 @@
 @media (prefers-reduced-motion: reduce) {
   .gilded,
   .animate-smoke,
-  .animate-bob {
+  .animate-bob,
+  .animate-fade-in {
     animation: none;
   }
 }

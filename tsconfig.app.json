@@ -25,5 +25,7 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true
   },
-  "include": ["src", ".storybook"]
+  "include": ["src", ".storybook"],
+  // Node の API を使う検証は tsconfig.dataset.json で見る
+  "exclude": ["src/**/*.node.test.ts"]
 }

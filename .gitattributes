@@ -1,0 +1,4 @@
+# 改行は LF に統一する (Windows で clone しても oxfmt の検査と devcontainer のスクリプトが通るように)
+* text=auto eol=lf
+*.webp binary
+*.png binary

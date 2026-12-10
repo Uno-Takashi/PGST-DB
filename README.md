@@ -1,0 +1,118 @@
+<p align="center">
+  <img src="public/favicon.svg" alt="" width="96" height="96">
+</p>
+
+<h1 align="center">PGST DB</h1>
+
+<p align="center">
+  PUKEY GODDESS SHOT TRICK のお酒・酩酊トリック・ファムトリック・魂をまとめた、非公式のデータベースサイト。
+</p>
+
+## 概要
+
+- ゲームのファイルから取り出した数値と文言を、検索・絞り込みしながら見られる静的サイトです
+  - **お酒**: 度数、特殊酒かどうか
+  - **酩酊トリック**: Lv ごとの効果と必要酔い度、解放に使う魂、試合中に生まれる派生カード
+  - **ファムトリック**: ファムが発動するルールと効果
+  - **魂**: 系統ごとの一覧と、解放されるトリック
+  - **遊び方**: 試合の流れと、ゲーム内の用語
+- **Tier 表**: 酩酊トリックを好きな段に並べて、自分だけの Tier 表を作れます
+  - カードはドラッグするか、押して選んでから置きたい段を押して動かします
+  - 段の名前・色・数・並び順を変えられ、表にタイトルを付けられます
+  - 作った表はブラウザに自動で保存され、画像 (PNG) での保存と、リンクでの共有ができます
+- ゲームが対応している 15 言語で表示できます。お酒やトリックの名前・効果の文は、どの言語でもゲームと同じ表記です
+  （サイト自身の文言は日本語と英語で、ほかの言語では英語になります）
+- サーバーを持たない静的サイトで、GitHub Pages にそのまま置けます
+
+関連するリポジトリ:
+
+- [PGST_Stats](https://github.com/Uno-Takashi/PGST_Stats) — プレイの記録を集める mod と統計サイト。ここのデータの出どころ
+- [PGST-Bridge](https://github.com/Uno-Takashi/PGST-Bridge) — AI からゲームを操作するための API
+
+## 開発環境構築
+
+Node.js (LTS) が必要です。
+
+```bash
+corepack enable
+pnpm install
+pnpm dev        # http://localhost:5173/PGST-DB/
+```
+
+[Dev Container](https://code.visualstudio.com/docs/devcontainers/containers) にも対応しています（`.devcontainer/`）。
+
+### よく使うコマンド
+
+```bash
+pnpm dev              # 開発サーバー
+pnpm storybook        # Storybook (http://localhost:6006)
+pnpm build            # 本番ビルド (dist/)
+pnpm test             # 単体テストと dataset の検証
+pnpm run test:unit    # 単体テストだけ
+pnpm run test:dataset # dataset の検証だけ
+pnpm lint             # oxlint
+pnpm typecheck        # tsc -b
+pnpm format           # oxfmt --write .
+```
+
+## データ
+
+掲載するデータは [`dataset/`](./dataset/) にあります。数値は YAML、ゲームの文言は言語ごとの JSON です。
+
+```
+dataset/
+  drinks.yaml       お酒 (度数、特殊酒かどうか)
+  tricks.yaml       酩酊トリック (必要酔い度、解放条件、派生カード)
+  fam-rules.yaml    ファムトリック
+  souls.yaml        魂 (ランク、系統、解放するトリック)
+  terms/<言語>.json  ゲームから取り出した名前と効果の文 (15 言語)
+```
+
+- 形は [`src/infrastructure/dataset/datasetSchema.ts`](./src/infrastructure/dataset/datasetSchema.ts) の Zod スキーマで決めています。
+  直したら `pnpm run test:dataset` で、形と参照の食い違い（解放に使う魂が存在するか、など）を確かめてください
+- ゲームの更新で数値や文言が変わったときは、PGST_Stats の `tools/asset-extract` で取り出し直して反映します
+
+### ゲームの画像
+
+**ゲームの画像は著作物なので、このリポジトリには入っていません**（`public/game/` は `.gitignore` 済み）。
+画像がなくてもサイトは動き、絵の代わりに名前の札が出ます。GitHub Actions で作るサイトも画像なしになります。
+
+手元にゲームから取り出した画像があるときは、次のコマンドで `public/game/` に置くと表示されます。
+
+```bash
+pnpm sync:game                  # 隣の PGST_Stats (frontend/public/game) から写す
+pnpm sync:game <画像のフォルダ>   # 場所を指定する
+```
+
+## 構成
+
+参考にした [magicalmirai-setlists](https://github.com/Uno-Takashi/magicalmirai-setlists) と同じ技術と層の分け方です。
+
+| 領域           | 採用技術                                        |
+| -------------- | ----------------------------------------------- |
+| 言語・UI       | TypeScript / React 19                           |
+| ビルド         | Vite（ページごとの HTML と sitemap も書き出す） |
+| スタイル       | Tailwind CSS v4 / HeroUI のスタイル             |
+| アニメーション | Motion / GSAP                                   |
+| テスト         | Vitest / Storybook                              |
+| 整形・検査     | oxfmt / oxlint / husky + lint-staged            |
+
+```
+src/
+  domain/           ゲームのデータの型と、それだけで決まる規則
+  application/      画面に並べるための組み立て、検索、Tier 表の操作 (React に依らない)
+  infrastructure/   dataset の読み込み、多言語の文言、画像、Tier 表の PNG 描画
+  presentation/     画面 (ページ、部品、ルーティング)
+build/              ビルド時にページごとの HTML を作る処理
+scripts/            ゲームの画像を置くスクリプト
+```
+
+## 公開
+
+`.github/workflows/deploy.yml` を手動で実行すると、GitHub Pages に公開します
+（リポジトリの Settings で Pages のソースを GitHub Actions にしておきます）。
+公開先の URL は [`.env`](./.env) の `VITE_SITE_URL` と `VITE_BASE_PATH` で決まります。
+
+## 権利について
+
+非公式のファンサイトです。ゲームの名称・画像・文章の権利は、それぞれの権利者に帰属します。

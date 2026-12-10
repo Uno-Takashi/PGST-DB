@@ -17,7 +17,7 @@ export function LanguageSelect() {
         id={id}
         value={locale}
         onChange={(event) => isLocale(event.target.value) && setLocale(event.target.value)}
-        className="cursor-pointer bg-transparent font-semibold outline-none [&>option]:bg-bar-ink"
+        className="max-w-28 cursor-pointer truncate bg-transparent font-semibold outline-none sm:max-w-none [&>option]:bg-bar-ink"
       >
         {LOCALES.map((l) => (
           <option key={l} value={l}>
