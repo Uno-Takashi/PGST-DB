@@ -33,5 +33,5 @@ echo "==> フォーマットチェック (oxfmt)"
 pnpm run format:check || echo "    未フォーマットのファイルがあります。'pnpm run format' を実行してください"
 
 echo "==> セットアップ完了"
-echo "    pnpm dev         開発サーバー (http://localhost:5173/PGST-DB/)"
+echo "    pnpm dev         開発サーバー (http://localhost:5173/)"
 echo "    pnpm storybook   Storybook (http://localhost:6006)"

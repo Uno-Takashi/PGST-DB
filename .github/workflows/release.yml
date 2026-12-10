@@ -1,0 +1,110 @@
+name: release
+
+# リリースは人が決めたときに実行する。
+# 版は package.json の version から決まる。上げた PR をマージしてから、このワークフローを実行する。
+#
+#   1. 検査 (CI と同じもの) を通す
+#   2. タグ v<version> を切り、GitHub のリリースを作る (変更点は前のリリースからの PR を自動でまとめる)
+#   3. そのタグの中身を GitHub Pages に公開する
+on:
+  workflow_dispatch:
+
+# ジョブごとに要る権限だけを足す
+permissions:
+  contents: read
+
+# 同時に 2 つ走らせない (同じタグを取り合わないように)
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: verify / decide version
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      # main 以外から出すと、レビューを通っていない中身がリリースになる
+      - name: Require main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::リリースは main から実行してください (いまは $GITHUB_REF)"
+          exit 1
+
+      - name: Decide version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::package.json の version ($version) が x.y.z の形ではありません"
+            exit 1
+          fi
+          tag="v$version"
+          # 同じ版を 2 度は出さない。出し直したいときは package.json の version を上げる
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "::error::タグ $tag はもうあります。package.json の version を上げてください"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting
+        run: pnpm run format:check
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Validate dataset
+        run: pnpm run test:dataset
+
+      - name: Unit tests
+        run: pnpm run test:unit
+
+      - name: Build
+        run: pnpm run build
+
+  release:
+    name: tag / GitHub release
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      # タグとリリースを作る
+      contents: write
+    steps:
+      # タグは、検査を通したのと同じコミットに切る
+      - name: Create tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.verify.outputs.tag }}
+        run: |
+          gh release create "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --generate-notes
+
+  deploy:
+    name: deploy to GitHub Pages
+    needs: release
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
