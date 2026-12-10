@@ -4,7 +4,7 @@
  * バージョンは Steam のビルド ID で表す。ゲームを更新するたびに変わり、Steam が
  * `steamapps/appmanifest_<AppID>.acf` に書いている (配信を受け取った日時も同じファイルにある)。
  * ゲーム独自のバージョン番号は Oodle で圧縮された pak の中にあり、ここでは読めない
- * (pak の Config/DefaultGame.ini の ProjectVersion。読めたら versions.json の label に手で書く)。
+ * (pak の Config/DefaultGame.ini の ProjectVersion。読めたら versions.json の label に手で書く。帯に収まるよう短くする)。
  *
  *   pnpm game:version            # 読んで表示するだけ
  *   pnpm game:version --write    # dataset/versions.json に足す (もうあれば何もしない)

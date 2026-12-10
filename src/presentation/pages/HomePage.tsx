@@ -3,7 +3,6 @@ import gsap from 'gsap'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { useMemo, useRef, useState } from 'react'
 import { LuArrowRight } from 'react-icons/lu'
-import { LOCALES } from '@/infrastructure/i18n/locales'
 import { useData } from '@/presentation/providers/DataContext'
 import { useI18n } from '@/presentation/providers/I18nContext'
 import { NavLink } from '@/presentation/components/app/NavLink'
@@ -66,13 +65,15 @@ export function HomePage() {
   const strongest = catalog.drinks.toSorted((a, b) => b.alcohol - a.alcohol)[0]
   const tricks = catalog.tricks.filter((tr) => !tr.derived).length
 
-  const counts = [
-    { n: catalog.drinks.length, label: t('home.count.drinks') },
-    { n: tricks, label: t('home.count.tricks') },
-    { n: catalog.famRules.length, label: t('home.count.famRules') },
-    { n: catalog.souls.length, label: t('home.count.souls') },
-    { n: LOCALES.length, label: t('home.count.languages') },
-  ]
+  // 件数は、それぞれの入口の札に添える (数えるものがない Tier 表と遊び方には出さない)
+  const counts: Partial<
+    Record<(typeof NAV_ITEMS)[number]['page'], { n: number; unit: MessageKey }>
+  > = {
+    drinks: { n: catalog.drinks.length, unit: 'home.count.drinks' },
+    tricks: { n: tricks, unit: 'home.count.tricks' },
+    famRules: { n: catalog.famRules.length, unit: 'home.count.famRules' },
+    souls: { n: catalog.souls.length, unit: 'home.count.souls' },
+  }
 
   return (
     <>
@@ -147,41 +148,48 @@ export function HomePage() {
         </div>
       </section>
 
-      <Reveal as="section" className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {counts.map((c) => (
-          <RevealItem key={c.label} className="glass-card rounded-2xl p-4 text-center">
-            <CountUp
-              to={c.n}
-              className="font-display gilded block text-4xl font-black tabular-nums"
-            />
-            <span className="text-muted text-xs">{c.label}</span>
-          </RevealItem>
-        ))}
-      </Reveal>
-
-      <section className="mt-16">
+      <section>
         <h2 className="font-display mb-6 text-2xl font-bold">{t('home.sections')}</h2>
         <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {NAV_ITEMS.map((item) => (
-            <RevealItem key={item.page}>
-              <TiltCard className="glass-card h-full rounded-3xl">
-                <NavLink to={{ page: item.page }} className="group flex h-full flex-col gap-3 p-6">
-                  <item.icon
-                    aria-hidden
-                    className="text-gold text-4xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
-                  />
-                  <h3 className="font-display text-xl font-bold">
-                    {item.glossary ? game(item.glossary, item.label) : t(item.label)}
-                  </h3>
-                  <p className="text-muted text-sm leading-relaxed">{t(SECTION_DESC[item.page])}</p>
-                  <LuArrowRight
-                    aria-hidden
-                    className="text-hell mt-auto transition-transform group-hover:translate-x-2"
-                  />
-                </NavLink>
-              </TiltCard>
-            </RevealItem>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const count = counts[item.page]
+            return (
+              <RevealItem key={item.page}>
+                <TiltCard className="glass-card h-full rounded-3xl">
+                  <NavLink
+                    to={{ page: item.page }}
+                    className="group flex h-full flex-col gap-3 p-6"
+                  >
+                    <span className="flex items-start justify-between gap-3">
+                      <item.icon
+                        aria-hidden
+                        className="text-gold text-4xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
+                      />
+                      {count ? (
+                        <span className="flex items-baseline gap-1">
+                          <CountUp
+                            to={count.n}
+                            className="font-display gilded text-4xl leading-none font-black tabular-nums"
+                          />
+                          <span className="text-muted text-xs">{t(count.unit)}</span>
+                        </span>
+                      ) : null}
+                    </span>
+                    <h3 className="font-display text-xl font-bold">
+                      {item.glossary ? game(item.glossary, item.label) : t(item.label)}
+                    </h3>
+                    <p className="text-muted text-sm leading-relaxed">
+                      {t(SECTION_DESC[item.page])}
+                    </p>
+                    <LuArrowRight
+                      aria-hidden
+                      className="text-hell mt-auto transition-transform group-hover:translate-x-2"
+                    />
+                  </NavLink>
+                </TiltCard>
+              </RevealItem>
+            )
+          })}
         </Reveal>
       </section>
     </>

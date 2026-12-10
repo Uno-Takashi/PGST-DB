@@ -22,11 +22,10 @@ export const en: Record<MessageKey, string> = {
   'home.lead':
     'Look up drink strength, the intoxication each trick needs, Femme’s rules and how souls unlock, all read from the game’s files.',
   'home.explore': 'Browse the data',
-  'home.count.drinks': 'drinks',
-  'home.count.tricks': 'trick cards',
-  'home.count.famRules': 'Femme’s rules',
+  'home.count.drinks': 'kinds',
+  'home.count.tricks': 'cards',
+  'home.count.famRules': 'rules',
   'home.count.souls': 'souls',
-  'home.count.languages': 'languages',
   'home.sections': 'Database',
   'home.drinks.desc': 'Strength and specials — what to look at when picking a glass.',
   'home.tricks.desc':

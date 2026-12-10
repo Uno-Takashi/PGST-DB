@@ -50,7 +50,7 @@ export function AppHeader({ page }: { page: Page | 'notFound' }) {
                   <NavLink
                     to={{ page: item.page }}
                     aria-current={active ? 'page' : undefined}
-                    className={`relative block rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${active ? 'text-white' : 'text-muted hover:text-white'}`}
+                    className={`relative block rounded-full px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors ${active ? 'text-white' : 'text-muted hover:text-white'}`}
                   >
                     {active ? (
                       <motion.span
