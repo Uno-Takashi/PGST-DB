@@ -60,24 +60,34 @@ export function ShotGlasses() {
           </linearGradient>
         ))}
         {glasses.map((g, i) => (
+          <radialGradient key={i} id={`glow-${i}`}>
+            <stop offset="0" stopColor={g.color} stopOpacity="0.55" />
+            <stop offset="0.5" stopColor={g.color} stopOpacity="0.18" />
+            <stop offset="1" stopColor={g.color} stopOpacity="0" />
+          </radialGradient>
+        ))}
+        {glasses.map((g, i) => (
           <clipPath key={i} id={`level-${i}`}>
             <rect className={`level level-${i}`} x={g.x} y={FULL} width="80" height="100" />
           </clipPath>
         ))}
       </defs>
       <ellipse cx="160" cy="160" rx="150" ry="6" fill="rgb(0 0 0 / 0.5)" />
+      {/* 光はグラスの後ろに置く。グラスの中に入れると、傾けたときに光の形まで一緒に傾いてしまう */}
+      {glasses.map((g, i) => (
+        <ellipse
+          key={i}
+          className={`glow-${i}`}
+          cx={g.x + 40}
+          cy="95"
+          rx="70"
+          ry="80"
+          fill={`url(#glow-${i})`}
+          opacity="0"
+        />
+      ))}
       {glasses.map((g, i) => (
         <g key={i} className={`glass glass-${i}`}>
-          <ellipse
-            className={`glow-${i}`}
-            cx={g.x + 40}
-            cy="90"
-            rx="55"
-            ry="70"
-            fill={g.color}
-            opacity="0"
-            style={{ filter: 'blur(20px)' }}
-          />
           <path
             d={`M${g.x + 12} 70 H${g.x + 68} L${g.x + 62} 148 Q${g.x + 40} 154 ${g.x + 18} 148 Z`}
             fill={`url(#liq-${i})`}
