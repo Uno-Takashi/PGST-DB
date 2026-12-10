@@ -15,7 +15,7 @@ import { TierPage } from '@/presentation/pages/TierPage'
 import { TricksPage } from '@/presentation/pages/TricksPage'
 import { useData } from '@/presentation/providers/DataContext'
 import { useI18n } from '@/presentation/providers/I18nContext'
-import type { Route } from '@/presentation/routing/routes'
+import { routePath, type Route } from '@/presentation/routing/routes'
 import { useRoute } from '@/presentation/routing/useRoute'
 
 function CurrentPage({ route }: { route: Route }) {
@@ -39,33 +39,38 @@ function CurrentPage({ route }: { route: Route }) {
   }
 }
 
-/** いまのページの見出し (タブに出す)。ホームはサイト名だけにする。 */
-function useRouteTitle(route: Route): string | undefined {
+/** いまのページの見出し (タブに出す) と説明文。ホームの見出しはサイト名だけにする。 */
+function useRouteMeta(route: Route): { title: string | undefined; description: string } {
   const { t, game, terms } = useI18n()
   const { catalog } = useData()
   return useMemo(() => {
     switch (route.page) {
       case 'home':
-        return undefined
+        return { title: undefined, description: t('app.description') }
       case 'drinks':
-        return t('drinks.title')
+        return { title: t('drinks.title'), description: t('drinks.lead') }
       case 'tricks': {
         const list = game('drunkenDeception', 'tricks.title')
-        if (route.trick === undefined) return list
+        if (route.trick === undefined) return { title: list, description: t('tricks.lead') }
         const views = trickViews(catalog, terms, { query: '', filter: 'all' })
-        const name = findTrickView(views, route.trick)?.name
-        return name === undefined ? list : `${name} - ${list}`
+        const view = findTrickView(views, route.trick)
+        return view === undefined
+          ? { title: list, description: t('tricks.lead') }
+          : {
+              title: `${view.name} - ${list}`,
+              description: view.descriptions[0] || t('tricks.lead'),
+            }
       }
       case 'tier':
-        return t('tier.title')
+        return { title: t('tier.title'), description: t('tier.lead') }
       case 'famRules':
-        return game('femmeDeception', 'famRules.title')
+        return { title: game('femmeDeception', 'famRules.title'), description: t('famRules.lead') }
       case 'souls':
-        return game('souls', 'souls.title')
+        return { title: game('souls', 'souls.title'), description: t('souls.lead') }
       case 'guide':
-        return t('guide.title')
+        return { title: t('guide.title'), description: t('guide.lead') }
       case 'notFound':
-        return t('notFound.title')
+        return { title: t('notFound.title'), description: t('app.description') }
     }
   }, [route, t, game, terms, catalog])
 }
@@ -74,7 +79,17 @@ function useRouteTitle(route: Route): string | undefined {
 export function App() {
   const { t } = useI18n()
   const { route } = useRoute()
-  usePageTitle(useRouteTitle(route), t('app.title'))
+  const meta = useRouteMeta(route)
+  usePageTitle(
+    meta.title,
+    t('app.title'),
+    route.page === 'notFound'
+      ? undefined
+      : {
+          description: meta.description,
+          url: `${import.meta.env.VITE_SITE_URL}${routePath(route)}`,
+        },
+  )
 
   return (
     <div className="flex min-h-dvh flex-col">

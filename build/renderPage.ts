@@ -5,9 +5,11 @@
  * 実体を書き出すと 200 で返るようになり、JavaScript を実行しない収集器 (SNS のカードなど)
  * にもそのページの title / description が届く。
  *
- * 中身 (`<div id="root">`) は空のまま。描画は今までどおりブラウザに任せる。
+ * `<div id="root">` には、そのページの中身の要約 (見出し・説明・項目の一覧) を入れておく。
+ * JavaScript を実行しない収集器にも中身が届き、アプリが起動すると画面に置き換わる。
+ * あわせて、検索エンジン向けの構造化データ (JSON-LD) を head に入れる。
  */
-import type { PageMeta } from './pageMeta.ts'
+import type { PageBody, PageMeta } from './pageMeta.ts'
 
 /** 属性値や本文に置く文字列を安全にする。 */
 function escapeHtml(value: string): string {
@@ -39,6 +41,45 @@ function replaceCanonical(html: string, url: string): string {
   )
 }
 
+/** 収集器向けの中身。アプリが起動するまでの一瞬だけ見えるので、読める程度に体裁を付ける。 */
+function renderBody(body: PageBody, siteUrl: string): string {
+  const items = body.items
+    .map((item) => {
+      const text = escapeHtml(item.text)
+      return item.path === undefined
+        ? `<li>${text}</li>`
+        : `<li><a href="${escapeHtml(`${siteUrl}${item.path}`)}">${text}</a></li>`
+    })
+    .join('')
+  return (
+    `<main style="max-width:48rem;margin:2rem auto;padding:0 1rem;line-height:1.7">` +
+    `<h1>${escapeHtml(body.heading)}</h1>` +
+    body.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('') +
+    (items === '' ? '' : `<ul>${items}</ul>`) +
+    `</main>`
+  )
+}
+
+/** 構造化データ。ホームはサイトそのもの、ほかはパンくずを伝える。 */
+function jsonLd(page: PageMeta, url: string, siteUrl: string, siteName: string): string {
+  const data =
+    page.breadcrumb === undefined
+      ? { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, url }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [{ name: siteName, path: '' }, ...page.breadcrumb].map((crumb, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: crumb.name,
+            item: `${siteUrl}${crumb.path}`,
+          })),
+        }
+  // script の中身は HTML として解釈されないが、「</script」だけは閉じてしまうので逃がす
+  const json = JSON.stringify(data).replace(/</g, '\\u003c')
+  return `<script type="application/ld+json">${json}</script>`
+}
+
 /** 1 ページ分の HTML。`template` はビルド済みの index.html (資産への参照が入っている)。 */
 export function renderPage(
   template: string,
@@ -53,6 +94,15 @@ export function renderPage(
   html = replaceMeta(html, 'property', 'og:title', fullTitle)
   html = replaceMeta(html, 'property', 'og:description', page.description)
   html = replaceMeta(html, 'property', 'og:url', url)
+  html = replaceMeta(html, 'name', 'twitter:title', fullTitle)
+  html = replaceMeta(html, 'name', 'twitter:description', page.description)
+  html = html.replace('</head>', `  ${jsonLd(page, url, siteUrl, siteName)}\n  </head>`)
+  if (page.body) {
+    html = html.replace(
+      '<div id="root"></div>',
+      `<div id="root">${renderBody(page.body, siteUrl)}</div>`,
+    )
+  }
   return html
 }
 

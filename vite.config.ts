@@ -4,7 +4,13 @@ import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { readTricks, sitePages, type PageMeta } from './build/pageMeta.ts'
+import {
+  latestDatasetDir,
+  readSummary,
+  readTricks,
+  sitePages,
+  type PageMeta,
+} from './build/pageMeta.ts'
 import { renderNotFound, renderPage } from './build/renderPage.ts'
 import { ja } from './src/infrastructure/i18n/messages/ja.ts'
 
@@ -79,7 +85,8 @@ export default defineConfig(({ mode }) => {
   // 配信先に依存する値は .env に置く。設定ファイルからは import.meta.env を参照できないので loadEnv で読む。
   const env = loadEnv(mode, dirname, 'VITE_')
   const siteUrl = requireEnv(env, 'VITE_SITE_URL')
-  const pages = sitePages(readTricks(path.resolve(dirname, 'dataset')))
+  const datasetDir = latestDatasetDir(path.resolve(dirname, 'dataset'))
+  const pages = sitePages(readTricks(datasetDir), readSummary(datasetDir))
 
   return {
     base: requireEnv(env, 'VITE_BASE_PATH'),

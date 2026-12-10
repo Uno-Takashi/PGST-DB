@@ -2,7 +2,7 @@ import type { IconType } from 'react-icons'
 import {
   GiBeerBottle,
   GiCardJoker,
-  GiDevilMask,
+  GiEvilLove,
   GiGhost,
   GiPodium,
   GiScrollUnfurled,
@@ -19,8 +19,8 @@ export const NAV_ITEMS: readonly {
 }[] = [
   { page: 'drinks', label: 'nav.drinks', icon: GiBeerBottle },
   { page: 'tricks', label: 'nav.tricks', glossary: 'drunkenDeception', icon: GiCardJoker },
-  { page: 'tier', label: 'nav.tier', icon: GiPodium },
-  { page: 'famRules', label: 'nav.famRules', glossary: 'femmeDeception', icon: GiDevilMask },
+  { page: 'famRules', label: 'nav.famRules', glossary: 'femmeDeception', icon: GiEvilLove },
   { page: 'souls', label: 'nav.souls', glossary: 'souls', icon: GiGhost },
+  { page: 'tier', label: 'nav.tier', icon: GiPodium },
   { page: 'guide', label: 'nav.guide', icon: GiScrollUnfurled },
 ]

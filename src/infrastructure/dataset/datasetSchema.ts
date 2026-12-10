@@ -69,3 +69,15 @@ export const termsSchema = z.strictObject({
   glossary: textMap,
   languages: textMap,
 })
+
+/** dataset/versions.json。ID はフォルダ名になるので、数字だけ (Steam のビルド ID) に限る。 */
+export const versionsSchema = z
+  .array(
+    z.strictObject({
+      id: z.string().regex(/^\d+$/),
+      label: z.string().min(1),
+      buildId: z.string().regex(/^\d+$/),
+      updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    }),
+  )
+  .min(1)

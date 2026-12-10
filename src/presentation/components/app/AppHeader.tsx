@@ -5,6 +5,7 @@ import { useI18n } from '@/presentation/providers/I18nContext'
 import type { Page } from '@/presentation/routing/routes'
 import { LanguageSelect } from './LanguageSelect'
 import { NavLink } from './NavLink'
+import { VersionSelect } from './VersionSelect'
 import { NAV_ITEMS } from './navItems'
 
 /** 上の帯。下へ読み進めると縮み、ガラスの背景が付く。いまのページの下に光る印が滑って移る。 */
@@ -67,8 +68,10 @@ export function AppHeader({ page }: { page: Page | 'notFound' }) {
             })}
           </ul>
         </nav>
-        <div className="ml-auto min-w-0 lg:ml-0">
+        <div className="ml-auto flex min-w-0 items-center gap-2 lg:ml-0">
           <LanguageSelect />
+          {/* 狭い画面では帯に収まらないので、開いたメニューの中に出す */}
+          <VersionSelect className="hidden sm:flex" />
         </div>
         <button
           type="button"
@@ -90,6 +93,9 @@ export function AppHeader({ page }: { page: Page | 'notFound' }) {
             animate={{ height: 'auto' }}
             exit={{ height: 0 }}
           >
+            <div className="mx-auto flex max-w-6xl px-4 pt-4 sm:hidden">
+              <VersionSelect />
+            </div>
             <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-2 p-4">
               {NAV_ITEMS.map((item, i) => (
                 <motion.li

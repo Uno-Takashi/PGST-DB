@@ -7,7 +7,7 @@ export function BarAmbience() {
   // 位置と速さは種を固定して決める (描き直しで泡が跳ばないように)
   const bubbles = useMemo(
     () =>
-      Array.from({ length: 18 }, (_, i) => {
+      Array.from({ length: 30 }, (_, i) => {
         const r = (n: number) => (((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1) + 1) % 1
         return {
           left: r(1) * 100,

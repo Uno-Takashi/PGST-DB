@@ -4,6 +4,7 @@ import { BCP47, isLocale, matchLocale, type Locale } from '@/infrastructure/i18n
 import { format, messagesFor, type MessageKey } from '@/infrastructure/i18n/messages'
 import { defaultTerms, loadTerms } from '@/infrastructure/i18n/terms'
 import { readStorage, writeStorage } from '@/infrastructure/storage'
+import { useGameVersion } from './GameVersionContext'
 import { I18nContext, type I18n } from './I18nContext'
 
 const STORAGE_KEY = 'pgst-db.locale'
@@ -29,21 +30,24 @@ export function I18nProvider({
   terms?: GameTerms
 }) {
   const [locale, setLocaleState] = useState<Locale>(() => fixedLocale ?? initialLocale())
-  const [loaded, setLoaded] = useState<{ locale: Locale; terms: GameTerms }>({
-    locale: 'ja',
-    terms: fixedTerms ?? defaultTerms,
-  })
+  const { version } = useGameVersion()
+  // 用語はバージョンと言語の組で決まる。読み込みが済むまでは、前の用語を出したままにする
+  const wanted = `${version.id}/${locale}`
+  const [loaded, setLoaded] = useState<{ key: string; terms: GameTerms }>(() => ({
+    key: `${version.id}/ja`,
+    terms: fixedTerms ?? defaultTerms(version.id),
+  }))
 
   useEffect(() => {
-    if (fixedTerms || loaded.locale === locale) return
+    if (fixedTerms || loaded.key === wanted) return
     let cancelled = false
-    loadTerms(locale)
-      .then((terms) => !cancelled && setLoaded({ locale, terms }))
+    loadTerms(version.id, locale)
+      .then((terms) => !cancelled && setLoaded({ key: wanted, terms }))
       .catch(() => undefined)
     return () => {
       cancelled = true
     }
-  }, [locale, loaded.locale, fixedTerms])
+  }, [version.id, locale, wanted, loaded.key, fixedTerms])
 
   useEffect(() => {
     document.documentElement.lang = BCP47[locale]

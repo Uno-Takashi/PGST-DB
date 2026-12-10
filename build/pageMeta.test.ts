@@ -2,10 +2,12 @@
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { parseRoute } from '../src/presentation/routing/routes.ts'
-import { readTricks, sitePages } from './pageMeta.ts'
+import { GAME_NAME, latestDatasetDir, readSummary, readTricks, sitePages } from './pageMeta.ts'
 
-const tricks = readTricks(path.resolve(import.meta.dirname, '..', 'dataset'))
-const pages = sitePages(tricks)
+const dir = latestDatasetDir(path.resolve(import.meta.dirname, '..', 'dataset'))
+const tricks = readTricks(dir)
+const summary = readSummary(dir)
+const pages = sitePages(tricks, summary)
 
 describe('readTricks', () => {
   it('派生カードは family ごとに 1 つにまとめ、名前から Lv を外す', () => {
@@ -33,6 +35,28 @@ describe('sitePages', () => {
     expect(pages[0]).toMatchObject({ path: '' })
     expect(pages[0]?.title).toBeUndefined()
     for (const page of pages.slice(1)) expect(page.title, page.path).toBeTruthy()
+  })
+
+  it('説明文は検索結果で切られない長さで、入口以外はゲームの名前を含む', () => {
+    for (const page of pages) expect(page.description.length, page.path).toBeLessThanOrEqual(160)
+    for (const page of pages.slice(1)) expect(page.description, page.path).toContain(GAME_NAME)
+  })
+
+  it('トリックの詳細は Lv ごとの効果と必要酔い度を持つ', () => {
+    const check = pages.find((p) => p.path === 'tricks/1')
+    expect(check?.body?.items).toHaveLength(4)
+    expect(check?.body?.paragraphs[0]).toMatch(/Lv1 \d+ \/ Lv2 \d+/)
+    expect(check?.breadcrumb?.map((c) => c.path)).toEqual(['tricks', 'tricks/1'])
+    const liver = pages.find((p) => p.path === 'tricks/demon-liver')
+    expect(liver?.body?.items.length).toBeGreaterThan(1)
+  })
+
+  it('一覧ページは項目の名前を並べ、トリックは詳細へつなぐ', () => {
+    const body = (pagePath: string) => pages.find((p) => p.path === pagePath)?.body
+    expect(body('drinks')?.items).toHaveLength(summary.drinks.length)
+    expect(body('fam-tricks')?.items).toHaveLength(summary.famRules.length)
+    expect(body('souls')?.items).toHaveLength(summary.souls.length)
+    expect(body('tricks')?.items.map((i) => i.path)).toEqual(tricks.map((t) => `tricks/${t.key}`))
   })
 
   it('トリックごとの詳細ページがある', () => {

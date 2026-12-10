@@ -12,8 +12,10 @@ export const en: Record<MessageKey, string> = {
   'nav.famRules': 'Femme’s Deceptions',
   'nav.souls': 'Souls',
   'nav.guide': 'How to play',
-  'nav.tier': 'Tier list',
+  'nav.tier': 'Tier list maker',
   'nav.menu': 'Menu',
+  'nav.version': 'Game version',
+  'nav.version.updated': 'Data from the build released on {date}',
   'nav.language': 'Language',
   'nav.skip': 'Skip to content',
 
@@ -32,7 +34,7 @@ export const en: Record<MessageKey, string> = {
     'Effects and required intoxication per level, and the soul that unlocks each.',
   'home.famRules.desc': 'Rules that trigger every time Femme drinks three glasses.',
   'home.souls.desc': 'Souls found while exploring: the seven deadly sins and more.',
-  'home.guide.desc': 'How a match goes, and the words you need to read the data.',
+  'home.guide.desc': 'How a match goes and how the game progresses.',
   'home.strongest': 'Strongest drink',
 
   'search.label': 'Filter by name or effect',
@@ -87,7 +89,7 @@ export const en: Record<MessageKey, string> = {
   'souls.group.virtues': 'Other lineages',
 
   'guide.title': 'How to play',
-  'guide.lead': 'The rules of a match, and words worth knowing before reading the data.',
+  'guide.lead': 'The rules of a match and how the game progresses.',
   'guide.match.title': 'The match (shot duel)',
   'guide.match.1':
     'Your opponent is Femme Soule, the devil bartender. Three glasses appear each turn.',
@@ -101,12 +103,11 @@ export const en: Record<MessageKey, string> = {
   'guide.progress.2': 'Your player LEVEL grows with what you drink and carries over after a loss.',
   'guide.progress.3': 'After a win you explore the room for souls and tricks.',
   'guide.progress.4': 'Difficulty is Straight or Strong; confessing at the gramophone changes it.',
-  'guide.glossary.title': 'In-game terms',
   'guide.source.title': 'About the data',
   'guide.source.1':
-    'Numbers and text were taken from the game’s files and may change with updates.',
-  'guide.source.2':
     'Game images and text belong to their rights holders. This is an unofficial fan site.',
+  'guide.source.2':
+    'The site is built from the game’s information, but it may differ for a while after an update.',
 
   'tier.title': 'Drunken Deception tier list',
   'tier.lead':
@@ -156,7 +157,6 @@ export const en: Record<MessageKey, string> = {
   'drinks.filter.label': 'Type',
   'tricks.filter.label': 'Type',
   'souls.count': '{n}',
-  'guide.glossary.lead': 'Words used inside the game, in the language you are viewing.',
 
   'detail.close': 'Close',
   'detail.id': 'ID',

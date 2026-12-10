@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
-import { GiCandleFlame, GiGlassShot, GiScrollUnfurled, GiSpellBook, GiStairs } from 'react-icons/gi'
+import { GiCandleFlame, GiGlassShot, GiScrollUnfurled, GiStairs } from 'react-icons/gi'
 import type { MessageKey } from '@/infrastructure/i18n/messages'
 import { PageHeader } from '@/presentation/components/ui/PageHeader'
 import { Reveal, RevealItem } from '@/presentation/components/ui/Reveal'
@@ -24,13 +24,16 @@ function Section({
   icon,
   title,
   children,
+  wide,
 }: {
   icon: ReactNode
   title: string
   children: ReactNode
+  /** 2 列の幅いっぱいに広げる。 */
+  wide?: boolean
 }) {
   return (
-    <RevealItem className="glass-card rounded-3xl p-6">
+    <RevealItem className={`glass-card rounded-3xl p-6 ${wide ? 'lg:col-span-2' : ''}`}>
       <h2 className="font-display mb-4 flex items-center gap-2 text-xl font-bold">
         <span aria-hidden className="text-gold text-2xl">
           {icon}
@@ -67,8 +70,7 @@ function Steps({ keys }: { keys: readonly MessageKey[] }) {
 }
 
 export function GuidePage() {
-  const { t, terms } = useI18n()
-  const glossary = Object.entries(terms.glossary)
+  const { t } = useI18n()
 
   return (
     <>
@@ -80,25 +82,8 @@ export function GuidePage() {
         <Section icon={<GiStairs />} title={t('guide.progress.title')}>
           <Steps keys={PROGRESS} />
         </Section>
-        <Section icon={<GiSpellBook />} title={t('guide.glossary.title')}>
-          <p className="text-muted mb-3 text-sm">{t('guide.glossary.lead')}</p>
-          <ul className="flex flex-wrap gap-2">
-            {glossary.map(([key, word], i) => (
-              <motion.li
-                key={key}
-                className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-sm font-semibold"
-                initial={{ opacity: 0, scale: 0.6 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ type: 'spring', stiffness: 320, damping: 18, delay: i * 0.03 }}
-              >
-                {word}
-              </motion.li>
-            ))}
-          </ul>
-        </Section>
-        <Section icon={<GiCandleFlame />} title={t('guide.source.title')}>
-          <ul className="text-muted space-y-2 text-sm leading-relaxed">
+        <Section icon={<GiCandleFlame />} title={t('guide.source.title')} wide>
+          <ul className="text-muted list-disc space-y-2 pl-5 text-sm leading-relaxed">
             <li>{t('guide.source.1')}</li>
             <li>{t('guide.source.2')}</li>
           </ul>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { GiDevilMask } from 'react-icons/gi'
+import { GiEvilLove } from 'react-icons/gi'
 import { famRuleViews } from '@/application/views'
 import { FamRuleCard } from '@/presentation/components/famRule/FamRuleCard'
 import { AnimatedGrid } from '@/presentation/components/ui/AnimatedGrid'
@@ -20,7 +20,7 @@ export function FamRulesPage() {
       <PageHeader
         title={game('femmeDeception', 'famRules.title')}
         lead={t('famRules.lead')}
-        icon={<GiDevilMask />}
+        icon={<GiEvilLove />}
       >
         <div className="w-full sm:w-72">
           <SearchInput

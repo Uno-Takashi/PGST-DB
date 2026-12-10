@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EMPTY_MANIFEST, imageUrl, type ImageManifest } from './gameImages'
+import { EMPTY_MANIFEST, imageRoot, imageUrl, type ImageManifest } from './gameImages'
 
 const manifest: ImageManifest = {
   ...EMPTY_MANIFEST,
@@ -8,8 +8,9 @@ const manifest: ImageManifest = {
 
 describe('imageUrl', () => {
   it('Lv1 は ID そのまま、Lv2 以降は -lv<n>', () => {
-    expect(imageUrl(manifest, '/db/', 'tricks', 1)).toBe('/db/game/tricks/1.webp')
-    expect(imageUrl(manifest, '/db/', 'tricks', 1, 1)).toBe('/db/game/tricks/1-lv2.webp')
+    const root = imageRoot('/db/', '123')
+    expect(imageUrl(manifest, root, 'tricks', 1)).toBe('/db/game/123/tricks/1.webp')
+    expect(imageUrl(manifest, root, 'tricks', 1, 1)).toBe('/db/game/123/tricks/1-lv2.webp')
   })
 
   it('manifest にない画像は null', () => {

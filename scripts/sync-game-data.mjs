@@ -1,9 +1,11 @@
 /**
- * ゲームから取り出した画像を public/game/ に置く。
+ * ゲームから取り出した画像を public/game/<バージョン>/ に置く。
  *
  * 画像は著作物なのでリポジトリには入れない (.gitignore)。手元に取り出した画像が
  * あるときだけ、このスクリプトで写して使う。画像がなくてもサイトは動き、
  * 絵の代わりに名前の札が出る。
+ *
+ * バージョンは dataset/versions.json の先頭にする。環境変数 PGST_GAME_VERSION で変えられる。
  *
  *   pnpm sync:game                 # 既定の場所 (隣の PGST_Stats) から写す
  *   pnpm sync:game <画像のフォルダ>  # 場所を指定する (環境変数 PGST_GAME_ASSETS でも可)
@@ -25,7 +27,14 @@ const source = path.resolve(
     process.env.PGST_GAME_ASSETS ??
     path.join(root, '..', 'PGST_Stats', 'frontend', 'public', 'game'),
 )
-const target = path.join(root, 'public', 'game')
+const versions = JSON.parse(fs.readFileSync(path.join(root, 'dataset', 'versions.json'), 'utf8'))
+const version = process.env.PGST_GAME_VERSION ?? versions[0]?.id
+// フォルダ名になるので、数字だけ (Steam のビルド ID) を通す
+if (!version || !/^\d+$/.test(version)) {
+  console.error('バージョンが決まりません。dataset/versions.json を確かめてください。')
+  process.exit(1)
+}
+const target = path.join(root, 'public', 'game', version)
 
 const manifestPath = path.join(source, 'manifest.json')
 if (!fs.existsSync(manifestPath)) {

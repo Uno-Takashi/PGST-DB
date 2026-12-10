@@ -69,6 +69,52 @@ describe('renderPage', () => {
     expect(html).toContain('<div id="root"></div>')
   })
 
+  it('中身の要約を root に入れ、項目のリンクは絶対 URL にする', () => {
+    const html = renderPage(
+      TEMPLATE,
+      page({
+        body: {
+          heading: 'お酒 <一覧>',
+          paragraphs: ['説明'],
+          items: [{ text: 'ヘルモット' }, { text: 'チェック', path: 'tricks/1' }],
+        },
+      }),
+      OPTIONS,
+    )
+    expect(html).toContain('<h1>お酒 &lt;一覧&gt;</h1>')
+    expect(html).toContain('<li>ヘルモット</li>')
+    expect(html).toContain('<a href="https://example.test/tricks/1">チェック</a>')
+    expect(html).not.toContain('<div id="root"></div>')
+  })
+
+  it('ホームはサイト、ほかはパンくずの構造化データを持つ', () => {
+    const data = (html: string) =>
+      JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '')
+    expect(data(renderPage(TEMPLATE, page({ path: '', title: undefined }), OPTIONS))).toMatchObject(
+      { '@type': 'WebSite', url: 'https://example.test/' },
+    )
+    const crumbs = data(
+      renderPage(
+        TEMPLATE,
+        page({
+          path: 'tricks/1',
+          breadcrumb: [
+            { name: '酩酊トリック', path: 'tricks' },
+            { name: 'a</script>b', path: 'tricks/1' },
+          ],
+        }),
+        OPTIONS,
+      ),
+    )
+    expect(crumbs['@type']).toBe('BreadcrumbList')
+    expect(crumbs.itemListElement.map((c: { item: string }) => c.item)).toEqual([
+      'https://example.test/',
+      'https://example.test/tricks',
+      'https://example.test/tricks/1',
+    ])
+    expect(crumbs.itemListElement[2].name).toBe('a</script>b')
+  })
+
   it('文言に含まれる引用符や記号を逃がす', () => {
     const html = renderPage(TEMPLATE, page({ title: 'a "b"', description: 'a & b < c' }), OPTIONS)
     expect(html).toContain('a &quot;b&quot;')

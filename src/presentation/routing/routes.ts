@@ -11,7 +11,7 @@
  *   <base>souls           魂
  *   <base>guide           遊び方
  */
-export const PAGES = ['home', 'drinks', 'tricks', 'tier', 'famRules', 'souls', 'guide'] as const
+export const PAGES = ['home', 'drinks', 'tricks', 'famRules', 'souls', 'tier', 'guide'] as const
 export type Page = (typeof PAGES)[number]
 
 export const PAGE_PATHS: Record<Page, string> = {

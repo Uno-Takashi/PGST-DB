@@ -13,8 +13,10 @@ export const ja = {
   'nav.famRules': 'ファムトリック',
   'nav.souls': '魂',
   'nav.guide': '遊び方',
-  'nav.tier': 'Tier 表',
+  'nav.tier': 'Tier 表作成',
   'nav.menu': 'メニュー',
+  'nav.version': 'ゲームのバージョン',
+  'nav.version.updated': '{date} 配信のビルドのデータ',
   'nav.language': '表示言語',
   'nav.skip': '本文へ移動',
 
@@ -32,7 +34,7 @@ export const ja = {
   'home.tricks.desc': 'Lv ごとの効果と必要酔い度、解放に使う魂。',
   'home.famRules.desc': 'ファムが 3 杯飲むごとに発動するルール。',
   'home.souls.desc': '探索で手に入る魂。七つの大罪と、そのほかの系統。',
-  'home.guide.desc': '試合の流れと、データを読むための用語。',
+  'home.guide.desc': '試合の流れと、ゲームの進み方。',
   'home.strongest': 'いちばん強いお酒',
 
   'search.label': '名前や効果で絞り込む',
@@ -86,7 +88,7 @@ export const ja = {
   'souls.group.virtues': 'そのほかの系統',
 
   'guide.title': '遊び方',
-  'guide.lead': '試合のルールと、データを読むために知っておきたい言葉です。',
+  'guide.lead': '試合のルールと、ゲームの進み方をまとめています。',
   'guide.match.title': '試合 (ショット勝負)',
   'guide.match.1': '相手は悪魔のバーテンダー、ファム・スール。毎ターン 3 つのグラスが並びます。',
   'guide.match.2': 'プレイヤーが 1 つ選んで飲み、ファムは残りから 1 つ飲みます。',
@@ -98,12 +100,11 @@ export const ja = {
   'guide.progress.2': 'プレイヤー LEVEL は飲んだ量で上がり、負けても引き継がれます。',
   'guide.progress.3': '勝つと探索に移り、部屋の中のものを調べて魂やトリックを手に入れます。',
   'guide.progress.4': '難易度は「ストレート」と「濃いめ」。蓄音機で罪を告白すると変わります。',
-  'guide.glossary.title': 'ゲーム内の用語',
   'guide.source.title': 'データについて',
   'guide.source.1':
-    '数値と文言はゲームのファイルから取り出しました。ゲームの更新で変わることがあります。',
-  'guide.source.2':
     'ゲームの画像と文章の権利は、権利者に帰属します。このサイトは非公式のファンサイトです。',
+  'guide.source.2':
+    'ゲームの情報を基に作成していますが、アップデートなどで一時的に異なる可能性があります。',
 
   'tier.title': '酩酊トリック Tier 表',
   'tier.lead':
@@ -153,7 +154,6 @@ export const ja = {
   'drinks.filter.label': '種類',
   'tricks.filter.label': '種類',
   'souls.count': '{n} 個',
-  'guide.glossary.lead': 'ゲームの中で使われている言葉です (表示中の言語のもの)。',
 
   'detail.close': '閉じる',
   'detail.id': 'ID',

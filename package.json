@@ -18,6 +18,8 @@
     "test:unit": "vitest --run --project unit",
     "test:dataset": "vitest --run --project dataset",
     "sync:game": "node scripts/sync-game-data.mjs",
+    "game:version": "node scripts/read-game-version.mjs",
+    "import:terms": "node scripts/import-terms.mjs",
     "prepare": "husky"
   },
   "dependencies": {

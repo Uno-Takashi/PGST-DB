@@ -63,12 +63,32 @@ pnpm format           # oxfmt --write .
 
 ```
 dataset/
-  drinks.yaml       お酒 (度数、特殊酒かどうか)
-  tricks.yaml       酩酊トリック (必要酔い度、解放条件、派生カード)
-  fam-rules.yaml    ファムトリック
-  souls.yaml        魂 (ランク、系統、解放するトリック)
-  terms/<言語>.json  ゲームから取り出した名前と効果の文 (15 言語)
+  versions.json       データを持っているゲームのバージョンの一覧
+  <ビルド ID>/         そのバージョンのデータ
+    drinks.yaml       お酒 (度数、特殊酒かどうか)
+    tricks.yaml       酩酊トリック (必要酔い度、解放条件、派生カード)
+    fam-rules.yaml    ファムトリック
+    souls.yaml        魂 (ランク、系統、解放するトリック)
+    terms/<言語>.json  ゲームから取り出した名前と効果の文 (15 言語)
 ```
+
+### ゲームのバージョン
+
+データはゲームのバージョンごとに分けて持ち、ヘッダーの言語の隣で切り替えられます（サイト全体が、選んだバージョンのデータ・文言・画像になります）。
+バージョンは Steam のビルド ID で表します。ゲームを更新するたびに変わる番号で、手元のゲームから読めます。
+
+```bash
+pnpm game:version            # 手元のゲームのビルド ID と更新日を表示する
+pnpm game:version --write    # dataset/versions.json に足す
+```
+
+新しいバージョンを足すときは、`--write` のあと、そのビルドから取り出したデータを `dataset/<ビルド ID>/` に置きます。
+ゲームの文言は、PGST_Stats の `tools/asset-extract` が作る用語集から `pnpm import:terms` で取り込めます。
+
+手順の全体は Claude Code のスキルにまとめてあります。
+
+- [`update-dataset`](./.claude/skills/update-dataset/SKILL.md): ゲームからデータを取り出し直して、新しいバージョンとして足す
+- [`maintenance`](./.claude/skills/maintenance/SKILL.md): ライブラリの依存関係を最新にし、データを取り直すかを尋ねる
 
 - 形は [`src/infrastructure/dataset/datasetSchema.ts`](./src/infrastructure/dataset/datasetSchema.ts) の Zod スキーマで決めています。
   直したら `pnpm run test:dataset` で、形と参照の食い違い（解放に使う魂が存在するか、など）を確かめてください
@@ -79,7 +99,7 @@ dataset/
 **ゲームの画像は著作物なので、このリポジトリには入っていません**（`public/game/` は `.gitignore` 済み）。
 画像がなくてもサイトは動き、絵の代わりに名前の札が出ます。GitHub Actions で作るサイトも画像なしになります。
 
-手元にゲームから取り出した画像があるときは、次のコマンドで `public/game/` に置くと表示されます。
+手元にゲームから取り出した画像があるときは、次のコマンドで `public/game/<ビルド ID>/` に置くと表示されます（一覧の先頭のバージョンの置き場に写します）。
 
 ```bash
 pnpm sync:game                  # 隣の PGST_Stats (frontend/public/game) から写す
