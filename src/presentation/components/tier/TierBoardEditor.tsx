@@ -136,7 +136,6 @@ export function TierBoardEditor({
                 </motion.div>
                 <TierZone
                   label={row.label}
-                  empty={row.keys.length === 0 ? t('tier.dropHere') : null}
                   canReceive={selected !== null && selectedRow !== row.id}
                   receiveLabel={t('tier.row.moveHere', { label: row.label })}
                   onReceiveSelected={() => selected !== null && move(selected, row.id)}
@@ -144,7 +143,7 @@ export function TierBoardEditor({
                 >
                   {renderCards(row.keys)}
                 </TierZone>
-                <div className="flex shrink-0 flex-col items-center justify-center border-l border-white/10 px-0.5 sm:grid sm:grid-cols-2 sm:content-center sm:px-1">
+                <div className="flex shrink-0 flex-col items-center justify-center border-l border-white/10 px-0.5 select-none sm:grid sm:grid-cols-2 sm:content-center sm:px-1">
                   <IconButton
                     label={t('tier.row.color', { label: row.label })}
                     onClick={() => onRowColor(row.id)}
@@ -181,12 +180,11 @@ export function TierBoardEditor({
 
       {/* 未分類の置き場は下に張り付ける。段が増えても、カードを取りに戻らずに済む */}
       <section className="sticky bottom-3 z-30 mt-6 rounded-2xl border border-white/15 bg-bar-ink/90 shadow-[0_-8px_40px_rgb(0_0_0/0.6)] backdrop-blur-xl">
-        <h2 className="text-muted border-b border-white/10 px-4 py-2 text-xs font-bold tracking-wide uppercase">
+        <h2 className="text-muted border-b border-white/10 px-4 py-2 text-xs font-bold tracking-wide uppercase select-none">
           {t('tier.unranked')}
         </h2>
         <TierZone
           label={t('tier.unranked')}
-          empty={null}
           canReceive={selected !== null && selectedRow !== null}
           receiveLabel={t('tier.row.moveHere', { label: t('tier.unranked') })}
           onReceiveSelected={() => selected !== null && move(selected, null)}

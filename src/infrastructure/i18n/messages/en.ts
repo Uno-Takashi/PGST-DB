@@ -109,8 +109,7 @@ export const en: Record<MessageKey, string> = {
     'The site is built from the game’s information, but it may differ for a while after an update.',
 
   'tier.title': 'Drunken Deception tier list',
-  'tier.lead':
-    'Sort the tricks into tiers of your own. Rename, recolor, add or remove tiers, then save the result as an image or share it with a link.',
+  'tier.lead': 'Sort the tricks into tiers of your own.',
   'tier.desc': 'Arrange the tricks freely, save as an image, share by link.',
   'tier.boardTitle': 'Title of the list',
   'tier.boardTitle.placeholder': 'Give it a title (e.g. Strong-mode tiers)',
@@ -118,7 +117,6 @@ export const en: Record<MessageKey, string> = {
   'tier.hint':
     'Drag a card, or tap a card and then tap the tier you want it in. Hover a card to read its effect.',
   'tier.selected': '{name} selected. Tap the tier to put it in.',
-  'tier.dropHere': 'Drop cards here',
   'tier.card.select': 'Select {name}',
   'tier.row.moveHere': 'Put the selected card in {label}',
   'tier.row.label': 'Tier name',
