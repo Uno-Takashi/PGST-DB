@@ -6,7 +6,7 @@ export const ja = {
   'app.title': 'PGST DB',
   'app.subtitle': 'PUKEY GODDESS SHOT TRICK データベース',
   'app.description':
-    'PUKEY GODDESS SHOT TRICK のお酒・酩酊トリック・ファムトリック・魂を、ゲームのデータから 15 言語でまとめたデータベース。',
+    'PUKEY GODDESS SHOT TRICK のお酒・酩酊トリック・ファムトリック・魂を、ゲームのデータからまとめたデータベース。',
   'nav.home': 'ホーム',
   'nav.drinks': 'お酒',
   'nav.tricks': '酩酊トリック',
