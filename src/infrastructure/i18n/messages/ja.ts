@@ -108,10 +108,8 @@ export const ja = {
   'tier.lead': 'トリックを好きな段に並べて、自分だけの Tier 表を作れます。',
   'tier.desc': 'トリックを自由に並べて、画像で保存・リンクで共有。',
   'tier.boardTitle': '表のタイトル',
-  'tier.boardTitle.placeholder': 'タイトルを付ける (例: 濃いめ攻略 Tier)',
+  'tier.boardTitle.placeholder': 'タイトル',
   'tier.unranked': '未分類',
-  'tier.hint':
-    'カードをドラッグするか、カードを押してから置きたい段を押すと動かせます。カードに重ねると効果が出ます。',
   'tier.selected': '{name} を選択中。置きたい段を押してください。',
   'tier.card.select': '{name} を選ぶ',
   'tier.row.moveHere': '選んだカードを {label} に置く',
@@ -143,7 +141,6 @@ export const ja = {
   'tier.download': '画像 (PNG) で保存',
   'tier.download.busy': '画像を作っています…',
   'tier.download.failed': '画像を作れませんでした',
-  'tier.saved': '作った表はこのブラウザに自動で保存されます。',
   'tier.shared': '共有された表を開いています。動かすと自分の表として保存されます。',
   'tier.credit': 'PGST DB で作成',
 

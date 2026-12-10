@@ -111,10 +111,8 @@ export const en: Record<MessageKey, string> = {
   'tier.lead': 'Sort the tricks into tiers of your own.',
   'tier.desc': 'Arrange the tricks freely, save as an image, share by link.',
   'tier.boardTitle': 'Title of the list',
-  'tier.boardTitle.placeholder': 'Give it a title (e.g. Strong-mode tiers)',
+  'tier.boardTitle.placeholder': 'Title',
   'tier.unranked': 'Unranked',
-  'tier.hint':
-    'Drag a card, or tap a card and then tap the tier you want it in. Hover a card to read its effect.',
   'tier.selected': '{name} selected. Tap the tier to put it in.',
   'tier.card.select': 'Select {name}',
   'tier.row.moveHere': 'Put the selected card in {label}',
@@ -146,7 +144,6 @@ export const en: Record<MessageKey, string> = {
   'tier.download': 'Save as image (PNG)',
   'tier.download.busy': 'Drawing the image…',
   'tier.download.failed': 'Could not make the image',
-  'tier.saved': 'Your list is saved in this browser automatically.',
   'tier.shared': 'You are viewing a shared list. Move a card to keep it as your own.',
   'tier.credit': 'Made with PGST DB',
 

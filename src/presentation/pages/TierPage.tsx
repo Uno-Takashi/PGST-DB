@@ -260,7 +260,7 @@ function TierWorkspace({ mode, onMode }: { mode: TierMode; onMode: (mode: TierMo
           ? t('tier.selected', { name: selectedName })
           : shared
             ? t('tier.shared')
-            : t('tier.hint')}
+            : ''}
       </p>
 
       <TierBoardEditor
@@ -284,8 +284,6 @@ function TierWorkspace({ mode, onMode }: { mode: TierMode; onMode: (mode: TierMo
         onRowShift={(id, delta) => update((b) => shiftRow(b, id, delta))}
         onRowRemove={(id) => update((b) => removeRow(b, id))}
       />
-
-      <p className="text-muted mt-4 text-xs">{t('tier.saved')}</p>
 
       <AnimatePresence>
         {notice !== null ? (
