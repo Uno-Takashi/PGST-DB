@@ -5,7 +5,7 @@ export const en: Record<MessageKey, string> = {
   'app.title': 'PGST DB',
   'app.subtitle': 'PUKEY GODDESS SHOT TRICK Database',
   'app.description':
-    'Drinks, Drunken Deceptions, Femme’s Deceptions and souls of PUKEY GODDESS SHOT TRICK, taken from the game’s own data in 15 languages.',
+    'Drinks, Drunken Deceptions, Femme’s Deceptions and souls of PUKEY GODDESS SHOT TRICK, taken from the game’s own data.',
   'nav.home': 'Home',
   'nav.drinks': 'Drinks',
   'nav.tricks': 'Drunken Deceptions',
