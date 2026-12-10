@@ -1,0 +1,252 @@
+{
+  "drinks": {
+    "10": "Vermouth infernale",
+    "100": "Leviavite",
+    "110": "Belzebourbon",
+    "120": "Astatequila",
+    "20": "Tequila infernale",
+    "30": "Acqua",
+    "40": "Spiritus infernale",
+    "50": "Lucifassenzio",
+    "60": "Belphemead",
+    "70": "Asmaretto",
+    "80": "Satavodka",
+    "90": "Mammontreau"
+  },
+  "famRuleDesc": {
+    "1": "Monete ottenute, monete spese e gradazione degli alcolici: tutto raddoppia. Anche il progresso verso l'attivazione del Trucco di Femme raddoppia.",
+    "11": "Tra le bottiglie candidate restano solo Acqua e Spiritus infernale. Nota: gradazioni predefinite -3 e 9",
+    "12": "In questo turno si può usare un solo tipo casuale di carta Trucco d'ebbrezza.",
+    "13": "Il livello di ebbrezza di Femme diminuisce in base alla gradazione dell'alcolico bevuto.",
+    "14": "Femme può essere sconfitta solo con un overkill (superamento del Limite di ebbrezza di +10). Se non è un overkill, superando il limite l'ebbrezza torna invece a Limite di ebbrezza -6.",
+    "15": "Una carta casuale in mano si trasforma in Brutta sbornia. Nota: Brutta sbornia aumenta l'incremento di ebbrezza.",
+    "16": "Le carte Trucco d’ebbrezza utilizzabili vengono disposte a caso e coperte.",
+    "17": "Se non bevi un alcolico più forte di quello di Femme, il tuo Limite di ebbrezza diminuisce di 10.",
+    "18": "Solo in questo turno, alcune carte in mano vengono bloccate a caso.",
+    "19": "Per usare le carte Trucco d’ebbrezza servono monete.",
+    "2": "Monete ottenute, monete spese e gradazione degli alcolici: tutto triplica. Il Trucco di Femme si attiverà al turno successivo.",
+    "3": "Tra le bottiglie candidate compare l'Acqua. Nota: gradazione predefinita -3",
+    "4": "Tra le bottiglie candidate compare lo Spiritus infernale. Nota: gradazione predefinita 9",
+    "5": "La probabilità che compaiano alcolici speciali raddoppia.",
+    "6": "Il livello di ebbrezza di Femme viene dimezzato e tra le bottiglie candidate compare l'Astatequila. Nota: gradazione predefinita pari al livello di ebbrezza di Femme dopo il dimezzamento",
+    "7": "Tutte le carte Trucco d’ebbrezza in mano si trasformano in carte casuali. Nota: escluse Fegato demoniaco e Brutta sbornia.",
+    "8": "Tra le bottiglie candidate restano solo alcolici di gradazione 5 o superiore.",
+    "9": "Il livello di ebbrezza richiesto dalle carte Trucco d'ebbrezza aumenta di 20."
+  },
+  "fam_rules": {
+    "1": "Doppio",
+    "11": "Armageddon",
+    "12": "Restrizione",
+    "13": "Editto demoniaco",
+    "14": "Sentenza finale",
+    "15": "Postumi",
+    "16": "Mescolata alla cieca",
+    "17": "Benedizione di Femme",
+    "18": "Divieto",
+    "19": "Tassa sui trucchi",
+    "2": "Triplo",
+    "3": "Chaser",
+    "4": "Spiritus infernale",
+    "5": "Sette infernali",
+    "6": "Astatequila",
+    "7": "Trucco del caos",
+    "8": "Morte improvvisa",
+    "9": "Nebbia mentale"
+  },
+  "glossary": {
+    "challengeMode": "99 duelli all'Inferno",
+    "difficulty": "Difficoltà",
+    "difficulty0": "Liscio",
+    "difficulty1": "Bello forte",
+    "drunkenDeception": "Trucco d'ebbrezza",
+    "femme": "Femme Soule",
+    "femmeDeception": "Trucco di Femme",
+    "houseSpecial": "Alcol speciale",
+    "level": "LIVELLO",
+    "lives": "Vite rimanenti (numero di candele)",
+    "maxIntoxication": "Limite di ebbrezza",
+    "overkillBonus": "Bonus overkill",
+    "requiredIntoxication": "Livello di ebbrezza richiesto",
+    "souls": "Anima",
+    "turn": "TURNO"
+  },
+  "languages": {
+    "de": "Deutsch",
+    "en": "English",
+    "es": "Español (España)",
+    "es-419": "Español (Latinoamérica)",
+    "fr": "Français",
+    "it": "Italiano",
+    "ja": "日本語",
+    "ko": "한국어",
+    "pl": "Polski",
+    "pt-br": "Português (Brasil)",
+    "ru": "Русский",
+    "th": "ไทย",
+    "tr": "Türkçe",
+    "zh-hans": "简体中文",
+    "zh-hant": "繁體中文"
+  },
+  "souls": {
+    "SOULS_COMMON_BLESSED01": "Anima benedetta",
+    "SOULS_COMMON_DRUNKARD01": "Anima dell’ubriacone",
+    "SOULS_COMMON_ENVY05": "Anima dell’invidia Ⅴ",
+    "SOULS_COMMON_GLUTTONY05": "Anima della gola Ⅴ",
+    "SOULS_COMMON_GREED05": "Anima dell’avarizia Ⅴ",
+    "SOULS_COMMON_LUST05": "Anima della lussuria Ⅴ",
+    "SOULS_COMMON_MISER01": "Anima dell’avaro",
+    "SOULS_COMMON_PRIDE05": "Anima della superbia Ⅴ",
+    "SOULS_COMMON_REJECTION01": "Anima del rifiuto",
+    "SOULS_COMMON_SLOTH05": "Anima dell’accidia Ⅴ",
+    "SOULS_COMMON_WRATH05": "Anima dell’ira Ⅴ",
+    "SOULS_SPECIAL_GOLD01": "Anima d’oro",
+    "SOULS_SPECIAL_SILVER01": "Anima d’argento",
+    "SOULS_UNIQUE_CHARITY01": "Anima della carità",
+    "SOULS_UNIQUE_COURAGE01": "Anima del coraggio",
+    "SOULS_UNIQUE_DAREKA01": "Anima di qualcuno Ⅰ",
+    "SOULS_UNIQUE_DAREKA02": "Anima di qualcuno Ⅱ",
+    "SOULS_UNIQUE_DAREKA03": "Anima di qualcuno Ⅲ",
+    "SOULS_UNIQUE_ENVY01": "Anima dell’invidia Ⅰ",
+    "SOULS_UNIQUE_ENVY02": "Anima dell’invidia Ⅱ",
+    "SOULS_UNIQUE_ENVY03": "Anima dell’invidia Ⅲ",
+    "SOULS_UNIQUE_ENVY04": "Anima dell’invidia Ⅳ",
+    "SOULS_UNIQUE_FAITH01": "Anima della fede",
+    "SOULS_UNIQUE_GLUTTONY01": "Anima della gola Ⅰ",
+    "SOULS_UNIQUE_GLUTTONY02": "Anima della gola Ⅱ",
+    "SOULS_UNIQUE_GLUTTONY03": "Anima della gola Ⅲ",
+    "SOULS_UNIQUE_GLUTTONY04": "Anima della gola Ⅳ",
+    "SOULS_UNIQUE_GREED01": "Anima dell’avarizia Ⅰ",
+    "SOULS_UNIQUE_GREED02": "Anima dell’avarizia Ⅱ",
+    "SOULS_UNIQUE_GREED03": "Anima dell’avarizia Ⅲ",
+    "SOULS_UNIQUE_GREED04": "Anima dell’avarizia Ⅳ",
+    "SOULS_UNIQUE_HOPE01": "Anima della speranza",
+    "SOULS_UNIQUE_ICE01": "Anima maledetta Ⅰ",
+    "SOULS_UNIQUE_ICE02": "Anima maledetta Ⅱ",
+    "SOULS_UNIQUE_ICE03": "Anima maledetta Ⅲ",
+    "SOULS_UNIQUE_JUSTICE01": "Anima della giustizia",
+    "SOULS_UNIQUE_LUST01": "Anima della lussuria Ⅰ",
+    "SOULS_UNIQUE_LUST02": "Anima della lussuria Ⅱ",
+    "SOULS_UNIQUE_LUST03": "Anima della lussuria Ⅲ",
+    "SOULS_UNIQUE_LUST04": "Anima della lussuria Ⅳ",
+    "SOULS_UNIQUE_ORDER01": "Anima dell’ordine",
+    "SOULS_UNIQUE_PRIDE01": "Anima della superbia Ⅰ",
+    "SOULS_UNIQUE_PRIDE02": "Anima della superbia Ⅱ",
+    "SOULS_UNIQUE_PRIDE03": "Anima della superbia Ⅲ",
+    "SOULS_UNIQUE_PRIDE04": "Anima della superbia Ⅳ",
+    "SOULS_UNIQUE_PRUDENCE01": "Anima della prudenza",
+    "SOULS_UNIQUE_SLOTH01": "Anima dell’accidia Ⅰ",
+    "SOULS_UNIQUE_SLOTH02": "Anima dell’accidia Ⅱ",
+    "SOULS_UNIQUE_SLOTH03": "Anima dell’accidia Ⅲ",
+    "SOULS_UNIQUE_SLOTH04": "Anima dell’accidia Ⅳ",
+    "SOULS_UNIQUE_WRATH01": "Anima dell’ira Ⅰ",
+    "SOULS_UNIQUE_WRATH02": "Anima dell’ira Ⅱ",
+    "SOULS_UNIQUE_WRATH03": "Anima dell’ira Ⅲ",
+    "SOULS_UNIQUE_WRATH04": "Anima dell’ira Ⅳ"
+  },
+  "trickDesc": {
+    "1": [
+      "Dà fuoco a un bicchiere e ne rivela il contenuto.",
+      "Dà fuoco a un bicchiere e ne rivela il contenuto. Con il 30% di probabilità ne rivela un altro a caso.",
+      "Dà fuoco a un bicchiere e ne rivela il contenuto. Con il 60% di probabilità ne rivela un altro a caso.",
+      "Dà fuoco a un bicchiere e ne rivela il contenuto. Con il 90% di probabilità ne rivela un altro a caso."
+    ],
+    "10": [
+      "Le carte Trucco d’ebbrezza in mano si trasformano in altre casuali tra quelle disponibili.",
+      "Le carte Trucco d’ebbrezza in mano si trasformano in altre casuali tra quelle disponibili. Con il 25% di probabilità si ottiene 1 Controllo.",
+      "Le carte Trucco d’ebbrezza in mano si trasformano in altre casuali tra quelle disponibili. Con il 50% di probabilità si ottiene 1 Controllo.",
+      "Le carte Trucco d’ebbrezza in mano si trasformano in altre casuali tra quelle disponibili. Si ottiene sempre 1 Controllo."
+    ],
+    "101": [
+      "Riduce di 1 l'incremento di ebbrezza quando si beve un bicchiere. Nota: scompare dopo 2 turni."
+    ],
+    "102": [
+      "Riduce di 2 l'incremento di ebbrezza quando si beve un bicchiere. Nota: scompare dopo 2 turni."
+    ],
+    "103": [
+      "Riduce di 3 l'incremento di ebbrezza quando si beve un bicchiere. Nota: scompare dopo 2 turni."
+    ],
+    "104": [
+      "Riduce di 4 l'incremento di ebbrezza quando si beve un bicchiere. Nota: scompare dopo 2 turni."
+    ],
+    "2": [
+      "Permette di scegliere e bere due bicchieri. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere.",
+      "Permette di scegliere e bere due bicchieri. Con il 10% di probabilità l'incremento di ebbrezza è dimezzato. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere.",
+      "Permette di scegliere e bere due bicchieri. Con il 25% di probabilità l'incremento di ebbrezza è dimezzato. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere.",
+      "Permette di scegliere e bere due bicchieri. Con il 50% di probabilità l'incremento di ebbrezza è dimezzato. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere."
+    ],
+    "201": [
+      "Aumenta di 1 l'incremento di ebbrezza quando si beve un bicchiere. Nota: scompare dopo 2 turni."
+    ],
+    "202": [
+      "Aumenta di 2 l'incremento di ebbrezza quando si beve un bicchiere. Nota: scompare dopo 2 turni."
+    ],
+    "203": [
+      "Aumenta di 3 l'incremento di ebbrezza quando si beve un bicchiere. Nota: scompare dopo 2 turni."
+    ],
+    "204": [
+      "Aumenta di 4 l'incremento di ebbrezza quando si beve un bicchiere. Nota: scompare dopo 2 turni."
+    ],
+    "3": [
+      "Recupero col rompighiaccio Livello di ebbrezza -8, limite di ebbrezza -3",
+      "Recupero col rompighiaccio Livello di ebbrezza -8, limite di ebbrezza -2",
+      "Recupero col rompighiaccio Livello di ebbrezza -8, limite di ebbrezza -1",
+      "Recupero col rompighiaccio Livello di ebbrezza -10, limite di ebbrezza -1"
+    ],
+    "4": [
+      "Preghiera alla demonessa Raddoppia la gradazione di un bicchiere a scelta.",
+      "Preghiera alla demonessa Triplica la gradazione di un bicchiere a scelta.",
+      "Preghiera alla demonessa Quadruplica la gradazione di un bicchiere a scelta.",
+      "Preghiera alla demonessa Quintuplica la gradazione di un bicchiere a scelta."
+    ],
+    "5": [
+      "Femme, in delirio, beve 2 bicchieri. Fallisce con il 50% di probabilità. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere.",
+      "Femme, in delirio, beve 2 bicchieri. Fallisce con il 30% di probabilità. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere.",
+      "Femme, in delirio, beve 2 bicchieri. Fallisce con il 10% di probabilità. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere.",
+      "Femme, in delirio, beve 2 bicchieri. Riesce sempre. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere."
+    ],
+    "6": [
+      "Spacca un bicchiere e salta la scelta del bicchiere. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere.",
+      "Spacca un bicchiere e salta la scelta del bicchiere. Alla pescata, con il 50% di probabilità si ottiene 1 Controllo. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere.",
+      "Spacca un bicchiere e salta la scelta del bicchiere. Alla pescata si ottiene 1 Controllo. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere.",
+      "Spacca un bicchiere e salta la scelta del bicchiere. Alla pescata si ottengono 2 Controlli. Nota: dopo l'uso si passa subito alla fase di scelta del bicchiere."
+    ],
+    "7": [
+      "Pesca tanti Fegato demoniaco quanti sono i bicchieri bevuti. Nota: Fegato demoniaco riduce di 1 l'incremento di ebbrezza.",
+      "Pesca tanti Fegato demoniaco Lv. 2 quanti sono i bicchieri bevuti. Nota: Fegato demoniaco Lv. 2 riduce di 2 l'incremento di ebbrezza.",
+      "Pesca tanti Fegato demoniaco Lv. 3 quanti sono i bicchieri bevuti. Nota: Fegato demoniaco Lv. 3 riduce di 3 l'incremento di ebbrezza.",
+      "Pesca tanti Fegato demoniaco Lv. MAX quanti sono i bicchieri bevuti. Nota: Fegato demoniaco Lv. MAX riduce di 4 l'incremento di ebbrezza."
+    ],
+    "8": [
+      "Con il lancio di una moneta trasforma un bicchiere in Acqua o in Spiritus infernale.",
+      "Con il lancio di una moneta trasforma un bicchiere in Acqua o in Spiritus infernale. Nota: la velocità di rotazione della moneta scende al 50%.",
+      "Con il lancio di una moneta trasforma un bicchiere in Acqua o in Spiritus infernale. Nota: la velocità di rotazione della moneta scende al 25%.",
+      "Con il lancio di una moneta trasforma un bicchiere in Acqua o in Spiritus infernale. Nota: la velocità di rotazione della moneta scende al 10%."
+    ],
+    "9": [
+      "Scarica su Femme Soule tutto l'incremento di ebbrezza di questo turno e passa subito alla selezione del bicchiere; dopo la prossima pescata, la mano si svuota.",
+      "Scarica su Femme Soule tutto l'incremento di ebbrezza di questo turno e passa subito alla selezione del bicchiere; dopo la prossima pescata, la mano si riduce a 1 solo Controllo.",
+      "Scarica su Femme Soule tutto l'incremento di ebbrezza di questo turno e passa subito alla selezione del bicchiere; dopo la prossima pescata, la mano si riduce a 2 soli Controlli.",
+      "Scarica su Femme Soule tutto l'incremento di ebbrezza di questo turno e passa subito alla selezione del bicchiere; dopo la prossima pescata, la mano si riduce a 3 soli Controlli."
+    ]
+  },
+  "tricks": {
+    "1": "Controllo",
+    "10": "Shot di reset",
+    "101": "Fegato demoniaco Lv. 1",
+    "102": "Fegato demoniaco Lv. 2",
+    "103": "Fegato demoniaco Lv. 3",
+    "104": "Fegato demoniaco Lv. MAX",
+    "2": "Due mani",
+    "201": "Brutta sbornia Lv. 1",
+    "202": "Brutta sbornia Lv. 2",
+    "203": "Brutta sbornia Lv. 3",
+    "204": "Brutta sbornia Lv. MAX",
+    "3": "Recupero",
+    "4": "Benedizione della demonessa",
+    "5": "Campana del delirio",
+    "6": "Sfondamento",
+    "7": "Doping",
+    "8": "Paradiso e inferno",
+    "9": "Bacio vomitoso"
+  }
+}

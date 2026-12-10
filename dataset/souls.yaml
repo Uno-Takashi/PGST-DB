@@ -1,0 +1,227 @@
+# 魂。名前はゲームの文言 (terms の souls) から引く。
+# rank: common / unique / special。sin: 七つの大罪などの系統 (ID から)。tier: ID の末尾の番号。
+# unlocks: この魂で解放される酩酊トリックの ID。
+
+- id: SOULS_COMMON_BLESSED01 # 祝福された魂
+  rank: common
+  sin: blessed
+  tier: 1
+- id: SOULS_COMMON_DRUNKARD01 # 酔いどれの魂
+  rank: common
+  sin: drunkard
+  tier: 1
+- id: SOULS_COMMON_ENVY05 # 嫉妬の魂Ⅴ
+  rank: common
+  sin: envy
+  tier: 5
+- id: SOULS_COMMON_GLUTTONY05 # 暴食の魂Ⅴ
+  rank: common
+  sin: gluttony
+  tier: 5
+- id: SOULS_COMMON_GREED05 # 強欲の魂Ⅴ
+  rank: common
+  sin: greed
+  tier: 5
+- id: SOULS_COMMON_LUST05 # 色欲の魂Ⅴ
+  rank: common
+  sin: lust
+  tier: 5
+- id: SOULS_COMMON_MISER01 # 守銭奴の魂
+  rank: common
+  sin: miser
+  tier: 1
+- id: SOULS_COMMON_PRIDE05 # 傲慢の魂Ⅴ
+  rank: common
+  sin: pride
+  tier: 5
+- id: SOULS_COMMON_REJECTION01 # 拒絶する魂
+  rank: common
+  sin: rejection
+  tier: 1
+- id: SOULS_COMMON_SLOTH05 # 怠惰の魂Ⅴ
+  rank: common
+  sin: sloth
+  tier: 5
+- id: SOULS_COMMON_WRATH05 # 憤怒の魂Ⅴ
+  rank: common
+  sin: wrath
+  tier: 5
+- id: SOULS_SPECIAL_GOLD01 # 黄金の魂
+  rank: special
+  sin: gold
+  tier: 1
+- id: SOULS_SPECIAL_SILVER01 # 白銀の魂
+  rank: special
+  sin: silver
+  tier: 1
+- id: SOULS_UNIQUE_CHARITY01 # 慈愛ある魂
+  rank: unique
+  sin: charity
+  tier: 1
+- id: SOULS_UNIQUE_COURAGE01 # 勇気ある魂
+  rank: unique
+  sin: courage
+  tier: 1
+- id: SOULS_UNIQUE_DAREKA01 # ダレカの魂Ⅰ
+  rank: unique
+  sin: dareka
+  tier: 1
+- id: SOULS_UNIQUE_DAREKA02 # ダレカの魂Ⅱ
+  rank: unique
+  sin: dareka
+  tier: 2
+- id: SOULS_UNIQUE_DAREKA03 # ダレカの魂Ⅲ
+  rank: unique
+  sin: dareka
+  tier: 3
+- id: SOULS_UNIQUE_ENVY01 # 嫉妬の魂Ⅰ
+  rank: unique
+  sin: envy
+  tier: 1
+  unlocks: 10
+- id: SOULS_UNIQUE_ENVY02 # 嫉妬の魂Ⅱ
+  rank: unique
+  sin: envy
+  tier: 2
+- id: SOULS_UNIQUE_ENVY03 # 嫉妬の魂Ⅲ
+  rank: unique
+  sin: envy
+  tier: 3
+- id: SOULS_UNIQUE_ENVY04 # 嫉妬の魂Ⅳ
+  rank: unique
+  sin: envy
+  tier: 4
+- id: SOULS_UNIQUE_FAITH01 # 信仰ある魂
+  rank: unique
+  sin: faith
+  tier: 1
+- id: SOULS_UNIQUE_GLUTTONY01 # 暴食の魂Ⅰ
+  rank: unique
+  sin: gluttony
+  tier: 1
+  unlocks: 7
+- id: SOULS_UNIQUE_GLUTTONY02 # 暴食の魂Ⅱ
+  rank: unique
+  sin: gluttony
+  tier: 2
+- id: SOULS_UNIQUE_GLUTTONY03 # 暴食の魂Ⅲ
+  rank: unique
+  sin: gluttony
+  tier: 3
+- id: SOULS_UNIQUE_GLUTTONY04 # 暴食の魂Ⅳ
+  rank: unique
+  sin: gluttony
+  tier: 4
+- id: SOULS_UNIQUE_GREED01 # 強欲の魂Ⅰ
+  rank: unique
+  sin: greed
+  tier: 1
+  unlocks: 4
+- id: SOULS_UNIQUE_GREED02 # 強欲の魂Ⅱ
+  rank: unique
+  sin: greed
+  tier: 2
+- id: SOULS_UNIQUE_GREED03 # 強欲の魂Ⅲ
+  rank: unique
+  sin: greed
+  tier: 3
+- id: SOULS_UNIQUE_GREED04 # 強欲の魂Ⅳ
+  rank: unique
+  sin: greed
+  tier: 4
+- id: SOULS_UNIQUE_HOPE01 # 希望ある魂
+  rank: unique
+  sin: hope
+  tier: 1
+- id: SOULS_UNIQUE_ICE01 # 呪われた魂Ⅰ
+  rank: unique
+  sin: ice
+  tier: 1
+- id: SOULS_UNIQUE_ICE02 # 呪われた魂Ⅱ
+  rank: unique
+  sin: ice
+  tier: 2
+- id: SOULS_UNIQUE_ICE03 # 呪われた魂Ⅲ
+  rank: unique
+  sin: ice
+  tier: 3
+- id: SOULS_UNIQUE_JUSTICE01 # 正義ある魂
+  rank: unique
+  sin: justice
+  tier: 1
+- id: SOULS_UNIQUE_LUST01 # 色欲の魂Ⅰ
+  rank: unique
+  sin: lust
+  tier: 1
+  unlocks: 9
+- id: SOULS_UNIQUE_LUST02 # 色欲の魂Ⅱ
+  rank: unique
+  sin: lust
+  tier: 2
+- id: SOULS_UNIQUE_LUST03 # 色欲の魂Ⅲ
+  rank: unique
+  sin: lust
+  tier: 3
+- id: SOULS_UNIQUE_LUST04 # 色欲の魂Ⅳ
+  rank: unique
+  sin: lust
+  tier: 4
+- id: SOULS_UNIQUE_ORDER01 # 秩序ある魂
+  rank: unique
+  sin: order
+  tier: 1
+- id: SOULS_UNIQUE_PRIDE01 # 傲慢の魂Ⅰ
+  rank: unique
+  sin: pride
+  tier: 1
+  unlocks: 8
+- id: SOULS_UNIQUE_PRIDE02 # 傲慢の魂Ⅱ
+  rank: unique
+  sin: pride
+  tier: 2
+- id: SOULS_UNIQUE_PRIDE03 # 傲慢の魂Ⅲ
+  rank: unique
+  sin: pride
+  tier: 3
+- id: SOULS_UNIQUE_PRIDE04 # 傲慢の魂Ⅳ
+  rank: unique
+  sin: pride
+  tier: 4
+- id: SOULS_UNIQUE_PRUDENCE01 # 思慮ある魂
+  rank: unique
+  sin: prudence
+  tier: 1
+- id: SOULS_UNIQUE_SLOTH01 # 怠惰の魂Ⅰ
+  rank: unique
+  sin: sloth
+  tier: 1
+  unlocks: 5
+- id: SOULS_UNIQUE_SLOTH02 # 怠惰の魂Ⅱ
+  rank: unique
+  sin: sloth
+  tier: 2
+- id: SOULS_UNIQUE_SLOTH03 # 怠惰の魂Ⅲ
+  rank: unique
+  sin: sloth
+  tier: 3
+- id: SOULS_UNIQUE_SLOTH04 # 怠惰の魂Ⅳ
+  rank: unique
+  sin: sloth
+  tier: 4
+- id: SOULS_UNIQUE_WRATH01 # 憤怒の魂Ⅰ
+  rank: unique
+  sin: wrath
+  tier: 1
+  unlocks: 6
+- id: SOULS_UNIQUE_WRATH02 # 憤怒の魂Ⅱ
+  rank: unique
+  sin: wrath
+  tier: 2
+- id: SOULS_UNIQUE_WRATH03 # 憤怒の魂Ⅲ
+  rank: unique
+  sin: wrath
+  tier: 3
+- id: SOULS_UNIQUE_WRATH04 # 憤怒の魂Ⅳ
+  rank: unique
+  sin: wrath
+  tier: 4

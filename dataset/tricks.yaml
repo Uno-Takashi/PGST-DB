@@ -1,0 +1,98 @@
+# 酩酊トリック。名前と効果の文はゲームの文言 (terms の tricks / trickDesc) から引く。
+# required: Lv1 / Lv2 / Lv3 / MAX の必要酔い度。数値、"max-N" (酔い度上限 − N)、null (不明)。
+# unlock: 解放条件。soul は使う魂の SoulID、overkill はオーバーキルでの勝利が要るか。
+# 101〜 は試合中にほかのカードやファムトリックから生まれる派生カード (family と level で束ねる)。
+
+- id: 1 # チェック
+  special: false
+  required: [1, 13, 25, 37]
+- id: 2 # トゥーハンド
+  special: false
+  required: [2, 14, 26, 38]
+- id: 3 # クールダウン
+  special: false
+  required: [2, 14, 26, 38]
+- id: 4 # 悪魔の祝福
+  special: true
+  required: [10, 22, 34, 46]
+  unlock:
+    soul: SOULS_UNIQUE_GREED01
+- id: 5 # 錯乱の鐘
+  special: true
+  required: [10, 22, 34, 46]
+  unlock:
+    soul: SOULS_UNIQUE_SLOTH01
+- id: 6 # ブレイクスルー
+  special: true
+  required: [2, 14, 26, 38]
+  unlock:
+    soul: SOULS_UNIQUE_WRATH01
+- id: 7 # ドーピング
+  special: true
+  required: [1, 13, 25, 37]
+  unlock:
+    soul: SOULS_UNIQUE_GLUTTONY01
+- id: 8 # 天国地獄
+  special: true
+  required: [2, 14, 26, 38]
+  unlock:
+    soul: SOULS_UNIQUE_PRIDE01
+- id: 9 # ピューキーキス
+  special: true
+  required: ['max-4', 'max-3', 'max-2', null]
+  unlock:
+    soul: SOULS_UNIQUE_LUST01
+    overkill: true
+- id: 10 # リセットショット
+  special: true
+  required: [2, 14, 26, 38]
+  unlock:
+    soul: SOULS_UNIQUE_ENVY01
+- id: 101 # 悪魔の肝臓 Lv. 1
+  special: true
+  required: []
+  derived:
+    family: demon-liver
+    level: 1
+- id: 102 # 悪魔の肝臓 Lv. 2
+  special: true
+  required: []
+  derived:
+    family: demon-liver
+    level: 2
+- id: 103 # 悪魔の肝臓 Lv. 3
+  special: true
+  required: []
+  derived:
+    family: demon-liver
+    level: 3
+- id: 104 # 悪魔の肝臓 Lv. MAX
+  special: true
+  required: []
+  derived:
+    family: demon-liver
+    level: 4
+- id: 201 # 悪酔い Lv. 1
+  special: true
+  required: []
+  derived:
+    family: bad-drunk
+    level: 1
+- id: 202 # 悪酔い Lv. 2
+  special: true
+  required: []
+  derived:
+    family: bad-drunk
+    level: 2
+- id: 203 # 悪酔い Lv. 3
+  special: true
+  required: []
+  derived:
+    family: bad-drunk
+    level: 3
+- id: 204 # 悪酔い Lv. MAX
+  special: true
+  required: []
+  derived:
+    family: bad-drunk
+    level: 4

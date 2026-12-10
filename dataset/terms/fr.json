@@ -1,0 +1,252 @@
+{
+  "drinks": {
+    "10": "Enfermout",
+    "100": "Léviavavit",
+    "110": "Belzébourbon",
+    "120": "Astaquila",
+    "20": "Enfequila",
+    "30": "Eau",
+    "40": "Spirytus infernal",
+    "50": "Lucifabsinthe",
+    "60": "Belphydromel",
+    "70": "Asmoretto",
+    "80": "Satavodka",
+    "90": "Mammontreau"
+  },
+  "famRuleDesc": {
+    "1": "Les pièces gagnées et dépensées ainsi que le degré des alcools sont tous doublés. Les progrès vers l'activation des Règles de Femme sont eux aussi doublés.",
+    "11": "Seuls l'Eau et le Spirytus infernal sont proposés. * Degrés par défaut : -3 et 9",
+    "12": "Un seul type aléatoire de cartes Techniques d'ivresse peut être utilisé pendant ce tour.",
+    "13": "Le niveau d'ivresse de Femme diminue du degré de l'alcool qu'elle boit.",
+    "14": "Femme ne peut être vaincue que par un overkill (dépassement de la Limite d'ivresse de +10). Si ce n'est pas un overkill, en cas de dépassement, son niveau d'ivresse revient plutôt à Limite d'ivresse -6.",
+    "15": "Une carte aléatoire de la main se transforme en Mauvaise cuite. * Mauvaise cuite accroît l'augmentation du niveau d'ivresse.",
+    "16": "Les cartes Techniques d'ivresse utilisables sont retournées face cachée et disposées au hasard.",
+    "17": "Si vous ne buvez pas un alcool plus fort que celui de Femme, votre Limite d'ivresse diminue de 10.",
+    "18": "Pendant ce tour uniquement, des cartes de la main choisies au hasard deviennent inutilisables.",
+    "19": "L'utilisation des cartes Techniques d'ivresse coûte des pièces.",
+    "2": "Les pièces gagnées et dépensées ainsi que le degré des alcools sont tous triplés. Les Règles de Femme s'activeront au tour suivant.",
+    "3": "De l'Eau se mêle aux bouteilles proposées. * Degré par défaut : -3",
+    "4": "Du Spirytus infernal se mêle aux bouteilles proposées. * Degré par défaut : 9",
+    "5": "La probabilité d'apparition des alcools spéciaux est doublée.",
+    "6": "Le niveau d'ivresse de Femme est réduit de moitié, et de l'Astaquila se mêle aux bouteilles proposées. * Degré par défaut : égal au niveau d'ivresse de Femme après cette réduction",
+    "7": "Toutes les cartes Techniques d'ivresse en main sont remplacées par des cartes aléatoires. * Sauf Foie du démon et Mauvaise cuite.",
+    "8": "Seuls les alcools de degré 5 ou plus sont proposés.",
+    "9": "Le niveau d'ivresse requis pour les cartes Techniques d'ivresse augmente de 20."
+  },
+  "fam_rules": {
+    "1": "Double",
+    "11": "Armageddon",
+    "12": "Restriction",
+    "13": "Décret démoniaque",
+    "14": "Verdict final",
+    "15": "Gueule de bois",
+    "16": "Mélange à l'aveugle",
+    "17": "Bénédiction de Femme",
+    "18": "Interdiction",
+    "19": "Taxe sur les trucs",
+    "2": "Triple",
+    "3": "Chaser",
+    "4": "Spirytus infernal",
+    "5": "Sept infernal",
+    "6": "Astaquila",
+    "7": "Trucs chaotiques",
+    "8": "Mort subite",
+    "9": "Brouillard cérébral"
+  },
+  "glossary": {
+    "challengeMode": "99 duels en Enfer",
+    "difficulty": "Difficulté",
+    "difficulty0": "Pure",
+    "difficulty1": "Corsée",
+    "drunkenDeception": "Techniques d'ivresse",
+    "femme": "Femme Soûle",
+    "femmeDeception": "Règles de Femme",
+    "houseSpecial": "Alcool spécial",
+    "level": "NIVEAU",
+    "lives": "Vies restantes (nombre de bougies)",
+    "maxIntoxication": "Limite d'ivresse",
+    "overkillBonus": "Bonus d'overkill",
+    "requiredIntoxication": "Ivresse requise",
+    "souls": "Âme",
+    "turn": "TOUR"
+  },
+  "languages": {
+    "de": "Deutsch",
+    "en": "English",
+    "es": "Español (España)",
+    "es-419": "Español (Latinoamérica)",
+    "fr": "Français",
+    "it": "Italiano",
+    "ja": "日本語",
+    "ko": "한국어",
+    "pl": "Polski",
+    "pt-br": "Português (Brasil)",
+    "ru": "Русский",
+    "th": "ไทย",
+    "tr": "Türkçe",
+    "zh-hans": "简体中文",
+    "zh-hant": "繁體中文"
+  },
+  "souls": {
+    "SOULS_COMMON_BLESSED01": "Âme bénie",
+    "SOULS_COMMON_DRUNKARD01": "Âme de l'ivrogne",
+    "SOULS_COMMON_ENVY05": "Âme d'envie Ⅴ",
+    "SOULS_COMMON_GLUTTONY05": "Âme de gourmandise Ⅴ",
+    "SOULS_COMMON_GREED05": "Âme d'avarice Ⅴ",
+    "SOULS_COMMON_LUST05": "Âme de luxure Ⅴ",
+    "SOULS_COMMON_MISER01": "Âme de l'avare",
+    "SOULS_COMMON_PRIDE05": "Âme d'orgueil Ⅴ",
+    "SOULS_COMMON_REJECTION01": "Âme du refus",
+    "SOULS_COMMON_SLOTH05": "Âme de paresse Ⅴ",
+    "SOULS_COMMON_WRATH05": "Âme de colère Ⅴ",
+    "SOULS_SPECIAL_GOLD01": "Âme d'or",
+    "SOULS_SPECIAL_SILVER01": "Âme d'argent",
+    "SOULS_UNIQUE_CHARITY01": "Âme bienveillante",
+    "SOULS_UNIQUE_COURAGE01": "Âme courageuse",
+    "SOULS_UNIQUE_DAREKA01": "Âme de quelqu'un Ⅰ",
+    "SOULS_UNIQUE_DAREKA02": "Âme de quelqu'un Ⅱ",
+    "SOULS_UNIQUE_DAREKA03": "Âme de quelqu'un Ⅲ",
+    "SOULS_UNIQUE_ENVY01": "Âme d'envie Ⅰ",
+    "SOULS_UNIQUE_ENVY02": "Âme d'envie Ⅱ",
+    "SOULS_UNIQUE_ENVY03": "Âme d'envie Ⅲ",
+    "SOULS_UNIQUE_ENVY04": "Âme d'envie Ⅳ",
+    "SOULS_UNIQUE_FAITH01": "Âme de foi",
+    "SOULS_UNIQUE_GLUTTONY01": "Âme de gourmandise Ⅰ",
+    "SOULS_UNIQUE_GLUTTONY02": "Âme de gourmandise Ⅱ",
+    "SOULS_UNIQUE_GLUTTONY03": "Âme de gourmandise Ⅲ",
+    "SOULS_UNIQUE_GLUTTONY04": "Âme de gourmandise Ⅳ",
+    "SOULS_UNIQUE_GREED01": "Âme d'avarice Ⅰ",
+    "SOULS_UNIQUE_GREED02": "Âme d'avarice Ⅱ",
+    "SOULS_UNIQUE_GREED03": "Âme d'avarice Ⅲ",
+    "SOULS_UNIQUE_GREED04": "Âme d'avarice Ⅳ",
+    "SOULS_UNIQUE_HOPE01": "Âme d'espoir",
+    "SOULS_UNIQUE_ICE01": "Âme maudite Ⅰ",
+    "SOULS_UNIQUE_ICE02": "Âme maudite Ⅱ",
+    "SOULS_UNIQUE_ICE03": "Âme maudite Ⅲ",
+    "SOULS_UNIQUE_JUSTICE01": "Âme juste",
+    "SOULS_UNIQUE_LUST01": "Âme de luxure Ⅰ",
+    "SOULS_UNIQUE_LUST02": "Âme de luxure Ⅱ",
+    "SOULS_UNIQUE_LUST03": "Âme de luxure Ⅲ",
+    "SOULS_UNIQUE_LUST04": "Âme de luxure Ⅳ",
+    "SOULS_UNIQUE_ORDER01": "Âme d'ordre",
+    "SOULS_UNIQUE_PRIDE01": "Âme d'orgueil Ⅰ",
+    "SOULS_UNIQUE_PRIDE02": "Âme d'orgueil Ⅱ",
+    "SOULS_UNIQUE_PRIDE03": "Âme d'orgueil Ⅲ",
+    "SOULS_UNIQUE_PRIDE04": "Âme d'orgueil Ⅳ",
+    "SOULS_UNIQUE_PRUDENCE01": "Âme avisée",
+    "SOULS_UNIQUE_SLOTH01": "Âme de paresse Ⅰ",
+    "SOULS_UNIQUE_SLOTH02": "Âme de paresse Ⅱ",
+    "SOULS_UNIQUE_SLOTH03": "Âme de paresse Ⅲ",
+    "SOULS_UNIQUE_SLOTH04": "Âme de paresse Ⅳ",
+    "SOULS_UNIQUE_WRATH01": "Âme de colère Ⅰ",
+    "SOULS_UNIQUE_WRATH02": "Âme de colère Ⅱ",
+    "SOULS_UNIQUE_WRATH03": "Âme de colère Ⅲ",
+    "SOULS_UNIQUE_WRATH04": "Âme de colère Ⅳ"
+  },
+  "trickDesc": {
+    "1": [
+      "Allume une flamme pour vérifier le contenu d'un verre.",
+      "Allume une flamme pour vérifier le contenu d'un verre. 30 % de chances d'en vérifier un autre au hasard.",
+      "Allume une flamme pour vérifier le contenu d'un verre. 60 % de chances d'en vérifier un autre au hasard.",
+      "Allume une flamme pour vérifier le contenu d'un verre. 90 % de chances d'en vérifier un autre au hasard."
+    ],
+    "10": [
+      "Les cartes Techniques d'ivresse en main sont remplacées par des cartes aléatoires parmi celles disponibles.",
+      "Les cartes Techniques d'ivresse en main sont remplacées par des cartes aléatoires parmi celles disponibles. 25 % de chances d'obtenir 1 Vérification.",
+      "Les cartes Techniques d'ivresse en main sont remplacées par des cartes aléatoires parmi celles disponibles. 50 % de chances d'obtenir 1 Vérification.",
+      "Les cartes Techniques d'ivresse en main sont remplacées par des cartes aléatoires parmi celles disponibles. Obtention garantie de 1 Vérification."
+    ],
+    "101": [
+      "Réduit de 1 l'augmentation du niveau d'ivresse lorsqu'un verre est bu. * Disparaît au bout de 2 tours."
+    ],
+    "102": [
+      "Réduit de 2 l'augmentation du niveau d'ivresse lorsqu'un verre est bu. * Disparaît au bout de 2 tours."
+    ],
+    "103": [
+      "Réduit de 3 l'augmentation du niveau d'ivresse lorsqu'un verre est bu. * Disparaît au bout de 2 tours."
+    ],
+    "104": [
+      "Réduit de 4 l'augmentation du niveau d'ivresse lorsqu'un verre est bu. * Disparaît au bout de 2 tours."
+    ],
+    "2": [
+      "Permet de choisir et de boire deux verres. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres.",
+      "Permet de choisir et de boire deux verres. 10 % de chances de réduire de moitié l'augmentation du niveau d'ivresse. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres.",
+      "Permet de choisir et de boire deux verres. 25 % de chances de réduire de moitié l'augmentation du niveau d'ivresse. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres.",
+      "Permet de choisir et de boire deux verres. 50 % de chances de réduire de moitié l'augmentation du niveau d'ivresse. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres."
+    ],
+    "201": [
+      "Augmente de 1 l'augmentation du niveau d'ivresse lorsqu'un verre est bu. * Disparaît au bout de 2 tours."
+    ],
+    "202": [
+      "Augmente de 2 l'augmentation du niveau d'ivresse lorsqu'un verre est bu. * Disparaît au bout de 2 tours."
+    ],
+    "203": [
+      "Augmente de 3 l'augmentation du niveau d'ivresse lorsqu'un verre est bu. * Disparaît au bout de 2 tours."
+    ],
+    "204": [
+      "Augmente de 4 l'augmentation du niveau d'ivresse lorsqu'un verre est bu. * Disparaît au bout de 2 tours."
+    ],
+    "3": [
+      "Récupération au pic à glace Niveau d'ivresse -8, limite d'ivresse -3",
+      "Récupération au pic à glace Niveau d'ivresse -8, limite d'ivresse -2",
+      "Récupération au pic à glace Niveau d'ivresse -8, limite d'ivresse -1",
+      "Récupération au pic à glace Niveau d'ivresse -10, limite d'ivresse -1"
+    ],
+    "4": [
+      "Prière aux démons Le degré d'un verre choisi est doublé.",
+      "Prière aux démons Le degré d'un verre choisi est triplé.",
+      "Prière aux démons Le degré d'un verre choisi est quadruplé.",
+      "Prière aux démons Le degré d'un verre choisi est quintuplé."
+    ],
+    "5": [
+      "Femme, prise de confusion, boit 2 verres. 50 % de chances d'échec. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres.",
+      "Femme, prise de confusion, boit 2 verres. 30 % de chances d'échec. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres.",
+      "Femme, prise de confusion, boit 2 verres. 10 % de chances d'échec. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres.",
+      "Femme, prise de confusion, boit 2 verres. Réussit à coup sûr. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres."
+    ],
+    "6": [
+      "Brise un verre et saute la sélection des verres. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres.",
+      "Brise un verre et saute la sélection des verres. À la pioche, 50 % de chances d'obtenir 1 Vérification. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres.",
+      "Brise un verre et saute la sélection des verres. À la pioche, obtention de 1 Vérification. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres.",
+      "Brise un verre et saute la sélection des verres. À la pioche, obtention de 2 Vérifications. * Utiliser ceci fait passer immédiatement à la phase de sélection des verres."
+    ],
+    "7": [
+      "Permet de piocher autant de Foies du démon que de verres bus. * Un Foie du démon réduit l'augmentation du niveau d'ivresse de 1.",
+      "Permet de piocher autant de Foies du démon Niv. 2 que de verres bus. * Un Foie du démon Niv. 2 réduit l'augmentation du niveau d'ivresse de 2.",
+      "Permet de piocher autant de Foies du démon Niv. 3 que de verres bus. * Un Foie du démon Niv. 3 réduit l'augmentation du niveau d'ivresse de 3.",
+      "Permet de piocher autant de Foies du démon Niv. MAX que de verres bus. * Un Foie du démon Niv. MAX réduit l'augmentation du niveau d'ivresse de 4."
+    ],
+    "8": [
+      "Selon le résultat d'une partie de pile ou face, transforme un verre en Eau ou en Spirytus infernal.",
+      "Selon le résultat d'une partie de pile ou face, transforme un verre en Eau ou en Spirytus infernal. * La vitesse de rotation de la pièce passe à 50 %.",
+      "Selon le résultat d'une partie de pile ou face, transforme un verre en Eau ou en Spirytus infernal. * La vitesse de rotation de la pièce passe à 25 %.",
+      "Selon le résultat d'une partie de pile ou face, transforme un verre en Eau ou en Spirytus infernal. * La vitesse de rotation de la pièce passe à 10 %."
+    ],
+    "9": [
+      "Toute l'augmentation du niveau d'ivresse de ce tour est reportée sur Femme Soûle et passe immédiatement à la sélection du verre ; après la prochaine pioche, la main est vidée.",
+      "Toute l'augmentation du niveau d'ivresse de ce tour est reportée sur Femme Soûle et passe immédiatement à la sélection du verre ; après la prochaine pioche, la main ne contient plus qu'1 Vérification.",
+      "Toute l'augmentation du niveau d'ivresse de ce tour est reportée sur Femme Soûle et passe immédiatement à la sélection du verre ; après la prochaine pioche, la main ne contient plus que 2 Vérifications.",
+      "Toute l'augmentation du niveau d'ivresse de ce tour est reportée sur Femme Soûle et passe immédiatement à la sélection du verre ; après la prochaine pioche, la main ne contient plus que 3 Vérifications."
+    ]
+  },
+  "tricks": {
+    "1": "Vérification",
+    "10": "Shot de réinitialisation",
+    "101": "Foie du démon Niv. 1",
+    "102": "Foie du démon Niv. 2",
+    "103": "Foie du démon Niv. 3",
+    "104": "Foie du démon Niv. MAX",
+    "2": "Deux mains",
+    "201": "Mauvaise cuite Niv. 1",
+    "202": "Mauvaise cuite Niv. 2",
+    "203": "Mauvaise cuite Niv. 3",
+    "204": "Mauvaise cuite Niv. MAX",
+    "3": "Récupération",
+    "4": "Bénédiction des démons",
+    "5": "Cloche de la confusion",
+    "6": "Percée",
+    "7": "Dopage",
+    "8": "Paradis-Enfer",
+    "9": "Baiser vomitif"
+  }
+}

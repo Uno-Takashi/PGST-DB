@@ -1,0 +1,252 @@
+{
+  "drinks": {
+    "10": "Hellmouth",
+    "100": "Leviavit",
+    "110": "Beelzebourbon",
+    "120": "Astaquila",
+    "20": "Hellquila",
+    "30": "Water",
+    "40": "Hellspirytus",
+    "50": "Lucifabsinthe",
+    "60": "Belphemead",
+    "70": "Asmoretto",
+    "80": "Satavodka",
+    "90": "Mammotreau"
+  },
+  "famRuleDesc": {
+    "1": "Coins earned and spent are doubled. The ABV of every drink is doubled. Progress toward triggering Femme's Deception is also doubled.",
+    "11": "Bottle options will be limited to just \"Water\" and \"Hellspirytus.\" Their default ABVs are -3 and 9.",
+    "12": "You will only be able to use one random type of Drunken Deception card this turn.",
+    "13": "Femme's Intoxication decreases by the ABV number of the drink she consumes.",
+    "14": "Femme can only be defeated by an Overkill (exceeding Max Intoxication by +10). If it's not an Overkill, exceeding Max Intoxication will instead reset her Intoxication to Max Intoxication -6.",
+    "15": "A random card in your hand will turn into a \"Bad Buzz.\" \"Bad Buzz\" increases intoxication gain.",
+    "16": "Your usable Drunken Deception cards are turned face down and shuffled.",
+    "17": "Unless you drink alcohol stronger than Femme's, your Max Intoxication decreases by 10.",
+    "18": "For this turn only, random cards in your hand will be unusable.",
+    "19": "Drunken Deception cards will require coins to use.",
+    "2": "Coins earned and spent are tripled. The ABV of every drink is tripled. Femme's Deception will trigger next turn.",
+    "3": "\"Water\" will be added to the bottle options. Its default ABV is -3.",
+    "4": "\"Hellspirytus\" will be added to the bottle options. Its default ABV is 9.",
+    "5": "House Special drinks are twice as likely to show up.",
+    "6": "Femme's intoxication is halved, and \"Astaquila\" will be added to the bottle options. Its default ABV equals Femme's (now halved) intoxication.",
+    "7": "Every Drunken Deception card in your hand turns into a random one. (\"Demon's Liver\" and \"Bad Buzz\" are excluded.)",
+    "8": "Bottle options will be limited to those with ABV 5 or higher.",
+    "9": "The intoxication requirement for Drunken Deception cards increases by 20."
+  },
+  "fam_rules": {
+    "1": "Double",
+    "11": "Armageddon",
+    "12": "Limit",
+    "13": "Demon's Decree",
+    "14": "Last Call",
+    "15": "Hangover",
+    "16": "Blind Shuffle",
+    "17": "Femme's Blessing",
+    "18": "Prohibition",
+    "19": "Trick Tax",
+    "2": "Triple",
+    "3": "Water Chaser",
+    "4": "Hellspirytus",
+    "5": "Inferno Seven",
+    "6": "Astaquila",
+    "7": "Chaos Trick",
+    "8": "Sudden Death",
+    "9": "Brain Fog"
+  },
+  "glossary": {
+    "challengeMode": "99 Showdowns in Hell",
+    "difficulty": "Difficulty",
+    "difficulty0": "Straight",
+    "difficulty1": "Strong",
+    "drunkenDeception": "Drunken Deception",
+    "femme": "Femme Soule",
+    "femmeDeception": "Femme's Deception",
+    "houseSpecial": "House Special",
+    "level": "LEVEL",
+    "lives": "Lives (number of candles)",
+    "maxIntoxication": "Max Intoxication",
+    "overkillBonus": "Overkill Bonus",
+    "requiredIntoxication": "Required Intoxication",
+    "souls": "Souls",
+    "turn": "TURN"
+  },
+  "languages": {
+    "de": "Deutsch",
+    "en": "English",
+    "es": "Español (España)",
+    "es-419": "Español (Latinoamérica)",
+    "fr": "Français",
+    "it": "Italiano",
+    "ja": "日本語",
+    "ko": "한국어",
+    "pl": "Polski",
+    "pt-br": "Português (Brasil)",
+    "ru": "Русский",
+    "th": "ไทย",
+    "tr": "Türkçe",
+    "zh-hans": "简体中文",
+    "zh-hant": "繁體中文"
+  },
+  "souls": {
+    "SOULS_COMMON_BLESSED01": "Blessed Soul",
+    "SOULS_COMMON_DRUNKARD01": "Drunkard's Soul",
+    "SOULS_COMMON_ENVY05": "Envious Soul Ⅴ",
+    "SOULS_COMMON_GLUTTONY05": "Gluttonous Soul Ⅴ",
+    "SOULS_COMMON_GREED05": "Greedy Soul Ⅴ",
+    "SOULS_COMMON_LUST05": "Lustful Soul Ⅴ",
+    "SOULS_COMMON_MISER01": "Miser's Soul",
+    "SOULS_COMMON_PRIDE05": "Prideful Soul Ⅴ",
+    "SOULS_COMMON_REJECTION01": "Intolerant Soul",
+    "SOULS_COMMON_SLOTH05": "Slothful Soul Ⅴ",
+    "SOULS_COMMON_WRATH05": "Wrathful Soul Ⅴ",
+    "SOULS_SPECIAL_GOLD01": "Golden Soul",
+    "SOULS_SPECIAL_SILVER01": "Silver Soul",
+    "SOULS_UNIQUE_CHARITY01": "Benevolent Soul",
+    "SOULS_UNIQUE_COURAGE01": "Courageous Soul",
+    "SOULS_UNIQUE_DAREKA01": "Lost Soul Ⅰ",
+    "SOULS_UNIQUE_DAREKA02": "Lost Soul Ⅱ",
+    "SOULS_UNIQUE_DAREKA03": "Lost Soul Ⅲ",
+    "SOULS_UNIQUE_ENVY01": "Envious Soul Ⅰ",
+    "SOULS_UNIQUE_ENVY02": "Envious Soul Ⅱ",
+    "SOULS_UNIQUE_ENVY03": "Envious Soul Ⅲ",
+    "SOULS_UNIQUE_ENVY04": "Envious Soul Ⅳ",
+    "SOULS_UNIQUE_FAITH01": "Faithful Soul",
+    "SOULS_UNIQUE_GLUTTONY01": "Gluttonous Soul Ⅰ",
+    "SOULS_UNIQUE_GLUTTONY02": "Gluttonous Soul Ⅱ",
+    "SOULS_UNIQUE_GLUTTONY03": "Gluttonous Soul Ⅲ",
+    "SOULS_UNIQUE_GLUTTONY04": "Gluttonous Soul Ⅳ",
+    "SOULS_UNIQUE_GREED01": "Greedy Soul Ⅰ",
+    "SOULS_UNIQUE_GREED02": "Greedy Soul Ⅱ",
+    "SOULS_UNIQUE_GREED03": "Greedy Soul Ⅲ",
+    "SOULS_UNIQUE_GREED04": "Greedy Soul Ⅳ",
+    "SOULS_UNIQUE_HOPE01": "Hopeful Soul",
+    "SOULS_UNIQUE_ICE01": "Cursed Soul Ⅰ",
+    "SOULS_UNIQUE_ICE02": "Cursed Soul Ⅱ",
+    "SOULS_UNIQUE_ICE03": "Cursed Soul Ⅲ",
+    "SOULS_UNIQUE_JUSTICE01": "Just Soul",
+    "SOULS_UNIQUE_LUST01": "Lustful Soul Ⅰ",
+    "SOULS_UNIQUE_LUST02": "Lustful Soul Ⅱ",
+    "SOULS_UNIQUE_LUST03": "Lustful Soul Ⅲ",
+    "SOULS_UNIQUE_LUST04": "Lustful Soul Ⅳ",
+    "SOULS_UNIQUE_ORDER01": "Disciplined Soul",
+    "SOULS_UNIQUE_PRIDE01": "Prideful Soul Ⅰ",
+    "SOULS_UNIQUE_PRIDE02": "Prideful Soul Ⅱ",
+    "SOULS_UNIQUE_PRIDE03": "Prideful Soul Ⅲ",
+    "SOULS_UNIQUE_PRIDE04": "Prideful Soul Ⅳ",
+    "SOULS_UNIQUE_PRUDENCE01": "Prudent Soul",
+    "SOULS_UNIQUE_SLOTH01": "Slothful Soul Ⅰ",
+    "SOULS_UNIQUE_SLOTH02": "Slothful Soul Ⅱ",
+    "SOULS_UNIQUE_SLOTH03": "Slothful Soul Ⅲ",
+    "SOULS_UNIQUE_SLOTH04": "Slothful Soul Ⅳ",
+    "SOULS_UNIQUE_WRATH01": "Wrathful Soul Ⅰ",
+    "SOULS_UNIQUE_WRATH02": "Wrathful Soul Ⅱ",
+    "SOULS_UNIQUE_WRATH03": "Wrathful Soul Ⅲ",
+    "SOULS_UNIQUE_WRATH04": "Wrathful Soul Ⅳ"
+  },
+  "trickDesc": {
+    "1": [
+      "Light a fire to check the contents of a glass.",
+      "Light a fire to check the contents of a glass. 30% chance to check another random glass.",
+      "Light a fire to check the contents of a glass. 60% chance to check another random glass.",
+      "Light a fire to check the contents of a glass. 90% chance to check another random glass."
+    ],
+    "10": [
+      "Drunken Deception cards in your hand will turn into random ones from the current card pool.",
+      "Drunken Deception cards in your hand will turn into random ones from the current card pool. 25% chance to also gain a Check.",
+      "Drunken Deception cards in your hand will turn into random ones from the current card pool. 50% chance to also gain a Check.",
+      "Drunken Deception cards in your hand will turn into random ones from the current card pool. Also gain a Check."
+    ],
+    "101": [
+      "When you drink a glass, your intoxication gain is reduced by 1. This card disappears after two turns."
+    ],
+    "102": [
+      "When you drink a glass, your intoxication gain is reduced by 2. This card disappears after two turns."
+    ],
+    "103": [
+      "When you drink a glass, your intoxication gain is reduced by 3. This card disappears after two turns."
+    ],
+    "104": [
+      "When you drink a glass, your intoxication gain is reduced by 4. This card disappears after two turns."
+    ],
+    "2": [
+      "Choose two glasses to drink. Using this card will immediately start the glass selection phase.",
+      "Choose two glasses to drink. 10% chance to halve your intoxication gain from them. Using this card will immediately start the glass selection phase.",
+      "Choose two glasses to drink. 25% chance to halve your intoxication gain from them. Using this card will immediately start the glass selection phase.",
+      "Choose two glasses to drink. 50% chance to halve your intoxication gain from them. Using this card will immediately start the glass selection phase."
+    ],
+    "201": [
+      "When you drink a glass, your intoxication gain is increased by 1. This card disappears after two turns."
+    ],
+    "202": [
+      "When you drink a glass, your intoxication gain is increased by 2. This card disappears after two turns."
+    ],
+    "203": [
+      "When you drink a glass, your intoxication gain is increased by 3. This card disappears after two turns."
+    ],
+    "204": [
+      "When you drink a glass, your intoxication gain is increased by 4. This card disappears after two turns."
+    ],
+    "3": [
+      "Use an ice pick to cool off. Reduce your intoxication by 8. Reduce your max intoxication by 3",
+      "Use an ice pick to cool off. Reduce your intoxication by 8. Reduce your max intoxication by 2.",
+      "Use an ice pick to cool off. Reduce your intoxication by 8. Reduce your max intoxication by 1.",
+      "Use an ice pick to cool off. Reduce your intoxication by 10. Reduce your max intoxication by 1."
+    ],
+    "4": [
+      "Pray to the demon. Doubles the ABV of one glass of your choice.",
+      "Pray to the demon. Triples the ABV of one glass of your choice.",
+      "Pray to the demon. Quadruples the ABV of one glass of your choice.",
+      "Pray to the demon. Quintuples the ABV of one glass of your choice."
+    ],
+    "5": [
+      "Femme gets confused and drinks 2 glasses. 50% chance to fail. Using this card will immediately start the glass selection phase.",
+      "Femme gets confused and drinks 2 glasses. 30% chance to fail. Using this card will immediately start the glass selection phase.",
+      "Femme gets confused and drinks 2 glasses. 10% chance to fail. Using this card will immediately start the glass selection phase.",
+      "Femme gets confused and drinks 2 glasses. Always succeeds. Using this card will immediately start the glass selection phase."
+    ],
+    "6": [
+      "Smash a glass of your choice. You no longer get to pick your glass. Using this card will immediately start the glass selection phase.",
+      "Smash a glass of your choice. You no longer get to pick your glass. 50% chance to gain a Check during the draw phase. Using this card will immediately start the glass selection phase.",
+      "Smash a glass of your choice. You no longer get to pick your glass. Gain a Check during the draw phase. Using this card will immediately start the glass selection phase.",
+      "Smash a glass of your choice. You no longer get to pick your glass. Gain 2 Checks during the draw phase. Using this card will immediately start the glass selection phase."
+    ],
+    "7": [
+      "Draw a \"Demon's Liver Lv. 1\" for each glass you've drunk. Each \"Demon's Liver Lv. 1\" reduces intoxication gain by 1.",
+      "Draw a \"Demon's Liver Lv. 2\" for each glass you've drunk. Each \"Demon's Liver Lv. 2\" reduces intoxication gain by 2.",
+      "Draw a \"Demon's Liver Lv. 3\" for each glass you've drunk. Each \"Demon's Liver Lv. 3\" reduces intoxication gain by 3.",
+      "Draw a \"Demon's Liver Lv. MAX\" for each glass you've drunk. Each \"Demon's Liver Lv. MAX\" reduces intoxication gain by 4."
+    ],
+    "8": [
+      "Flip a coin to turn one glass into either Water or Hellspirytus.",
+      "Flip a coin to turn one glass into either Water or Hellspirytus. The coin spins at 50% speed.",
+      "Flip a coin to turn one glass into either Water or Hellspirytus. The coin spins at 25% speed.",
+      "Flip a coin to turn one glass into either Water or Hellspirytus. The coin spins at 10% speed."
+    ],
+    "9": [
+      "Shifts this turn's intoxication gain onto Femme Soule and moves straight to glass selection; after the next draw, your hand will be empty.",
+      "Shifts this turn's intoxication gain onto Femme Soule and moves straight to glass selection; after the next draw, your hand will hold only 1 Check.",
+      "Shifts this turn's intoxication gain onto Femme Soule and moves straight to glass selection; after the next draw, your hand will hold only 2 Checks.",
+      "Shifts this turn's intoxication gain onto Femme Soule and moves straight to glass selection; after the next draw, your hand will hold only 3 Checks."
+    ]
+  },
+  "tricks": {
+    "1": "Check",
+    "10": "Resetting Shot",
+    "101": "Demon's Liver Lv. 1",
+    "102": "Demon's Liver Lv. 2",
+    "103": "Demon's Liver Lv. 3",
+    "104": "Demon's Liver Lv. MAX",
+    "2": "Double-Fist",
+    "201": "Bad Buzz Lv. 1",
+    "202": "Bad Buzz Lv. 2",
+    "203": "Bad Buzz Lv. 3",
+    "204": "Bad Buzz Lv. MAX",
+    "3": "Cool Off",
+    "4": "Demon's Blessing",
+    "5": "Bell of Confusion",
+    "6": "Breakthrough",
+    "7": "Doping",
+    "8": "Heaven or Hell",
+    "9": "Pukey Kiss"
+  }
+}

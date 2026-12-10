@@ -1,0 +1,252 @@
+{
+  "drinks": {
+    "10": "Hellmouth",
+    "100": "Leviavit",
+    "110": "Beelzebourbon",
+    "120": "Astarquila",
+    "20": "Höllentequila",
+    "30": "Wasser",
+    "40": "Höllenspiritus",
+    "50": "Luzifabsinth",
+    "60": "Belphemet",
+    "70": "Asmoretto",
+    "80": "Satanwodka",
+    "90": "Mammontreau"
+  },
+  "famRuleDesc": {
+    "1": "Die Anzahl der erhaltenen und ausgegebenen Münzen sowie die Alkoholstärke der Getränke werden verdoppelt. Der Fortschritt bis zur Auslösung des Femme-Tricks wird ebenfalls verdoppelt.",
+    "11": "Die Flaschenauswahl besteht nur noch aus Wasser und Höllenspiritus. Standardstärken: -3 und 9.",
+    "12": "In diesem Zug können nur Rauschtrick-Karten eines zufälligen Typs verwendet werden.",
+    "13": "Femmes Trunkenheitsgrad sinkt um die Alkoholstärke des getrunkenen Getränks.",
+    "14": "Femme kann nur durch einen Overkill besiegt werden (Überschreitung des Maximaler Trunkenheitsgrad um +10). Ist es kein Overkill, wird der Trunkenheitsgrad bei Überschreitung stattdessen auf Maximaler Trunkenheitsgrad -6 zurückgesetzt.",
+    "15": "Eine zufällige Karte auf der Hand wird in „Übler Rausch“ umgewandelt. „Übler Rausch“ verstärkt den Anstieg des Trunkenheitsgrads.",
+    "16": "Die einsetzbaren Rauschtrick-Karten werden verdeckt und zufällig angeordnet.",
+    "17": "Wenn du keinen stärkeren Alkohol als Femme trinkst, sinkt dein Maximaler Trunkenheitsgrad um 10.",
+    "18": "In diesem Zug werden zufällig ausgewählte Handkarten gesperrt.",
+    "19": "Der Einsatz von Rauschtrick-Karten kostet Münzen.",
+    "2": "Die Anzahl der erhaltenen und ausgegebenen Münzen sowie die Alkoholstärke der Getränke werden verdreifacht. Im nächsten Zug wird der Femme-Trick ausgelöst.",
+    "3": "Wasser wird der Flaschenauswahl hinzugefügt. Standardstärke: -3",
+    "4": "Höllenspiritus wird der Flaschenauswahl hinzugefügt. Standardstärke: 9",
+    "5": "Verdoppelt die Wahrscheinlichkeit, dass Spezialgetränke erscheinen.",
+    "6": "Femmes Trunkenheitsgrad wird halbiert, und Astarquila wird der Flaschenauswahl hinzugefügt. Standardstärke: entspricht Femmes halbiertem Trunkenheitsgrad.",
+    "7": "Alle Rauschtrick-Karten auf der Hand werden durch zufällige Rauschtrick-Karten ersetzt. Außer „Dämonenleber“ und „Übler Rausch“.",
+    "8": "Die Flaschenauswahl besteht nur noch aus Getränken mit einer Stärke von mindestens 5.",
+    "9": "Erhöht den für Rauschtrick-Karten erforderlichen Trunkenheitsgrad um 20."
+  },
+  "fam_rules": {
+    "1": "Double",
+    "11": "Armageddon",
+    "12": "Beschränkung",
+    "13": "Erlass der Dämonin",
+    "14": "Letztes Urteil",
+    "15": "Hangover",
+    "16": "Blind Shuffle",
+    "17": "Femmes Segen",
+    "18": "Verbot",
+    "19": "Tricksteuer",
+    "2": "Triple",
+    "3": "Chaser",
+    "4": "Höllenspiritus",
+    "5": "Inferno Seven",
+    "6": "Astarquila",
+    "7": "Chaos-Trick",
+    "8": "Sudden Death",
+    "9": "Brain Fog"
+  },
+  "glossary": {
+    "challengeMode": "99 Höllenduelle",
+    "difficulty": "Schwierigkeitsgrad",
+    "difficulty0": "Straight",
+    "difficulty1": "Stark",
+    "drunkenDeception": "Rauschtrick",
+    "femme": "Femme Soule",
+    "femmeDeception": "Femme-Trick",
+    "houseSpecial": "Spezialschnaps",
+    "level": "LEVEL",
+    "lives": "Leben (Anzahl der Kerzen)",
+    "maxIntoxication": "Maximaler Trunkenheitsgrad",
+    "overkillBonus": "Overkill-Bonus",
+    "requiredIntoxication": "Benötigter Trunkenheitsgrad",
+    "souls": "Seelen",
+    "turn": "ZUG"
+  },
+  "languages": {
+    "de": "Deutsch",
+    "en": "English",
+    "es": "Español (España)",
+    "es-419": "Español (Latinoamérica)",
+    "fr": "Français",
+    "it": "Italiano",
+    "ja": "日本語",
+    "ko": "한국어",
+    "pl": "Polski",
+    "pt-br": "Português (Brasil)",
+    "ru": "Русский",
+    "th": "ไทย",
+    "tr": "Türkçe",
+    "zh-hans": "简体中文",
+    "zh-hant": "繁體中文"
+  },
+  "souls": {
+    "SOULS_COMMON_BLESSED01": "Gesegnete Seele",
+    "SOULS_COMMON_DRUNKARD01": "Seele des Trunkenbolds",
+    "SOULS_COMMON_ENVY05": "Seele des Neids Ⅴ",
+    "SOULS_COMMON_GLUTTONY05": "Seele der Völlerei Ⅴ",
+    "SOULS_COMMON_GREED05": "Seele der Habgier Ⅴ",
+    "SOULS_COMMON_LUST05": "Seele der Wollust Ⅴ",
+    "SOULS_COMMON_MISER01": "Seele des Geizhalses",
+    "SOULS_COMMON_PRIDE05": "Seele des Hochmuts Ⅴ",
+    "SOULS_COMMON_REJECTION01": "Zurückweisende Seele",
+    "SOULS_COMMON_SLOTH05": "Seele der Trägheit Ⅴ",
+    "SOULS_COMMON_WRATH05": "Seele des Zorns Ⅴ",
+    "SOULS_SPECIAL_GOLD01": "Goldene Seele",
+    "SOULS_SPECIAL_SILVER01": "Silberne Seele",
+    "SOULS_UNIQUE_CHARITY01": "Barmherzige Seele",
+    "SOULS_UNIQUE_COURAGE01": "Mutige Seele",
+    "SOULS_UNIQUE_DAREKA01": "Seele von Irgendwem Ⅰ",
+    "SOULS_UNIQUE_DAREKA02": "Seele von Irgendwem Ⅱ",
+    "SOULS_UNIQUE_DAREKA03": "Seele von Irgendwem Ⅲ",
+    "SOULS_UNIQUE_ENVY01": "Seele des Neids Ⅰ",
+    "SOULS_UNIQUE_ENVY02": "Seele des Neids Ⅱ",
+    "SOULS_UNIQUE_ENVY03": "Seele des Neids Ⅲ",
+    "SOULS_UNIQUE_ENVY04": "Seele des Neids Ⅳ",
+    "SOULS_UNIQUE_FAITH01": "Gläubige Seele",
+    "SOULS_UNIQUE_GLUTTONY01": "Seele der Völlerei Ⅰ",
+    "SOULS_UNIQUE_GLUTTONY02": "Seele der Völlerei Ⅱ",
+    "SOULS_UNIQUE_GLUTTONY03": "Seele der Völlerei Ⅲ",
+    "SOULS_UNIQUE_GLUTTONY04": "Seele der Völlerei Ⅳ",
+    "SOULS_UNIQUE_GREED01": "Seele der Habgier Ⅰ",
+    "SOULS_UNIQUE_GREED02": "Seele der Habgier Ⅱ",
+    "SOULS_UNIQUE_GREED03": "Seele der Habgier Ⅲ",
+    "SOULS_UNIQUE_GREED04": "Seele der Habgier Ⅳ",
+    "SOULS_UNIQUE_HOPE01": "Hoffnungsvolle Seele",
+    "SOULS_UNIQUE_ICE01": "Verfluchte Seele Ⅰ",
+    "SOULS_UNIQUE_ICE02": "Verfluchte Seele Ⅱ",
+    "SOULS_UNIQUE_ICE03": "Verfluchte Seele Ⅲ",
+    "SOULS_UNIQUE_JUSTICE01": "Gerechte Seele",
+    "SOULS_UNIQUE_LUST01": "Seele der Wollust Ⅰ",
+    "SOULS_UNIQUE_LUST02": "Seele der Wollust Ⅱ",
+    "SOULS_UNIQUE_LUST03": "Seele der Wollust Ⅲ",
+    "SOULS_UNIQUE_LUST04": "Seele der Wollust Ⅳ",
+    "SOULS_UNIQUE_ORDER01": "Seele der Ordnung",
+    "SOULS_UNIQUE_PRIDE01": "Seele des Hochmuts Ⅰ",
+    "SOULS_UNIQUE_PRIDE02": "Seele des Hochmuts Ⅱ",
+    "SOULS_UNIQUE_PRIDE03": "Seele des Hochmuts Ⅲ",
+    "SOULS_UNIQUE_PRIDE04": "Seele des Hochmuts Ⅳ",
+    "SOULS_UNIQUE_PRUDENCE01": "Bedachtsame Seele",
+    "SOULS_UNIQUE_SLOTH01": "Seele der Trägheit Ⅰ",
+    "SOULS_UNIQUE_SLOTH02": "Seele der Trägheit Ⅱ",
+    "SOULS_UNIQUE_SLOTH03": "Seele der Trägheit Ⅲ",
+    "SOULS_UNIQUE_SLOTH04": "Seele der Trägheit Ⅳ",
+    "SOULS_UNIQUE_WRATH01": "Seele des Zorns Ⅰ",
+    "SOULS_UNIQUE_WRATH02": "Seele des Zorns Ⅱ",
+    "SOULS_UNIQUE_WRATH03": "Seele des Zorns Ⅲ",
+    "SOULS_UNIQUE_WRATH04": "Seele des Zorns Ⅳ"
+  },
+  "trickDesc": {
+    "1": [
+      "Setzt ein Glas in Brand, um dessen Inhalt zu überprüfen.",
+      "Setzt ein Glas in Brand, um dessen Inhalt zu überprüfen. Mit 30 % Wahrscheinlichkeit wird zufällig ein weiteres geprüft.",
+      "Setzt ein Glas in Brand, um dessen Inhalt zu überprüfen. Mit 60 % Wahrscheinlichkeit wird zufällig ein weiteres geprüft.",
+      "Setzt ein Glas in Brand, um dessen Inhalt zu überprüfen. Mit 90 % Wahrscheinlichkeit wird zufällig ein weiteres geprüft."
+    ],
+    "10": [
+      "Verwandelt die Rauschtrick-Karten auf der Hand in zufällige verfügbare Karten.",
+      "Verwandelt die Rauschtrick-Karten auf der Hand in zufällige verfügbare Karten. Mit 25 % Wahrscheinlichkeit wird 1 Check erhalten.",
+      "Verwandelt die Rauschtrick-Karten auf der Hand in zufällige verfügbare Karten. Mit 50 % Wahrscheinlichkeit wird 1 Check erhalten.",
+      "Verwandelt die Rauschtrick-Karten auf der Hand in zufällige verfügbare Karten. Du erhältst garantiert eine „Check“-Karte."
+    ],
+    "101": [
+      "Senkt den Anstieg des Trunkenheitsgrads beim Trinken eines Glases um 1. * Verschwindet nach 2 Zügen."
+    ],
+    "102": [
+      "Senkt den Anstieg des Trunkenheitsgrads beim Trinken eines Glases um 2. * Verschwindet nach 2 Zügen."
+    ],
+    "103": [
+      "Senkt den Anstieg des Trunkenheitsgrads beim Trinken eines Glases um 3. * Verschwindet nach 2 Zügen."
+    ],
+    "104": [
+      "Senkt den Anstieg des Trunkenheitsgrads beim Trinken eines Glases um 4. * Verschwindet nach 2 Zügen."
+    ],
+    "2": [
+      "Wählt zwei Gläser und trinkt aus beiden. Bei Einsatz wird sofort zur Glasauswahlphase gewechselt.",
+      "Wählt zwei Gläser und trinkt sie. Mit 10 % Wahrscheinlichkeit wird der Anstieg des Trunkenheitsgrads halbiert. * Bei Einsatz sofort zur Glasauswahl-Phase.",
+      "Wählt zwei Gläser und trinkt sie. Mit 25 % Wahrscheinlichkeit wird der Anstieg des Trunkenheitsgrads halbiert. * Bei Einsatz sofort zur Glasauswahl-Phase.",
+      "Wählt zwei Gläser und trinkt sie. Mit 50 % Wahrscheinlichkeit wird der Anstieg des Trunkenheitsgrads halbiert. * Bei Einsatz sofort zur Glasauswahl-Phase."
+    ],
+    "201": [
+      "Erhöht den Anstieg des Trunkenheitsgrads beim Trinken eines Glases um 1. * Verschwindet nach 2 Zügen."
+    ],
+    "202": [
+      "Erhöht den Anstieg des Trunkenheitsgrads beim Trinken eines Glases um 2. * Verschwindet nach 2 Zügen."
+    ],
+    "203": [
+      "Erhöht den Anstieg des Trunkenheitsgrads beim Trinken eines Glases um 3. * Verschwindet nach 2 Zügen."
+    ],
+    "204": [
+      "Erhöht den Anstieg des Trunkenheitsgrads beim Trinken eines Glases um 4. * Verschwindet nach 2 Zügen."
+    ],
+    "3": [
+      "Kühle dich mit einem Eispickel ab. Eigener Trunkenheitsgrad -8, maximaler Trunkenheitsgrad -3",
+      "Kühle dich mit einem Eispickel ab. Eigener Trunkenheitsgrad -8, maximaler Trunkenheitsgrad -2",
+      "Kühle dich mit einem Eispickel ab. Eigener Trunkenheitsgrad -8, maximaler Trunkenheitsgrad -1",
+      "Kühle dich mit einem Eispickel ab. Eigener Trunkenheitsgrad -10, maximaler Trunkenheitsgrad -1"
+    ],
+    "4": [
+      "Gebet an die Dämonin. Verdoppelt die Stärke des ausgewählten Glases.",
+      "Gebet an die Dämonin. Verdreifacht die Stärke des ausgewählten Glases.",
+      "Gebet an die Dämonin. Vervierfacht die Stärke des ausgewählten Glases.",
+      "Gebet an die Dämonin. Verfünffacht die Stärke des ausgewählten Glases."
+    ],
+    "5": [
+      "Die verwirrte Femme trinkt 2 Gläser. Mit einer Wahrscheinlichkeit von 50 % schlägt der Effekt fehl. * Bei Einsatz sofort zur Glasauswahl-Phase.",
+      "Die verwirrte Femme trinkt 2 Gläser. Mit einer Wahrscheinlichkeit von 30 % schlägt der Effekt fehl. * Bei Einsatz sofort zur Glasauswahl-Phase.",
+      "Die verwirrte Femme trinkt 2 Gläser. Mit einer Wahrscheinlichkeit von 10 % schlägt der Effekt fehl. * Bei Einsatz sofort zur Glasauswahl-Phase.",
+      "Die verwirrte Femme trinkt 2 Gläser. Der Effekt gelingt garantiert. * Bei Einsatz sofort zur Glasauswahl-Phase."
+    ],
+    "6": [
+      "Zerschlägt ein Glas und überspringt die Glasauswahl. * Bei Einsatz sofort zur Glasauswahl-Phase.",
+      "Zerschlägt ein Glas und überspringt die Glasauswahl. Beim Ziehen besteht eine Wahrscheinlichkeit von 50 %, eine „Check“-Karte zu erhalten. * Bei Einsatz sofort zur Glasauswahl-Phase.",
+      "Zerschlägt ein Glas und überspringt die Glasauswahl. Beim Ziehen erhältst du eine „Check“-Karte. * Bei Einsatz sofort zur Glasauswahl-Phase.",
+      "Zerschlägt ein Glas und überspringt die Glasauswahl. Beim Ziehen erhältst du zwei „Check“-Karten. * Bei Einsatz sofort zur Glasauswahl-Phase."
+    ],
+    "7": [
+      "Zieht so viele Dämonenleber, wie Gläser getrunken wurden. * Dämonenleber senkt den Anstieg des Trunkenheitsgrads um 1.",
+      "Zieht so viele Dämonenleber Lv. 2, wie Gläser getrunken wurden. * Dämonenleber Lv. 2 senkt den Anstieg des Trunkenheitsgrads um 2.",
+      "Zieht so viele Dämonenleber Lv. 3, wie Gläser getrunken wurden. * Dämonenleber Lv. 3 senkt den Anstieg des Trunkenheitsgrads um 3.",
+      "Zieht so viele Dämonenleber Lv. MAX, wie Gläser getrunken wurden. * Dämonenleber Lv. MAX senkt den Anstieg des Trunkenheitsgrads um 4."
+    ],
+    "8": [
+      "Verwandelt abhängig vom Ergebnis eines Münzwurfs ein Glas in Wasser oder Höllenspiritus.",
+      "Verwandelt abhängig vom Ergebnis eines Münzwurfs ein Glas in Wasser oder Höllenspiritus. * Die Münze dreht sich mit 50 % Geschwindigkeit.",
+      "Verwandelt abhängig vom Ergebnis eines Münzwurfs ein Glas in Wasser oder Höllenspiritus. * Die Münze dreht sich mit 25 % Geschwindigkeit.",
+      "Verwandelt abhängig vom Ergebnis eines Münzwurfs ein Glas in Wasser oder Höllenspiritus. * Die Münze dreht sich mit 10 % Geschwindigkeit."
+    ],
+    "9": [
+      "Der gesamte Anstieg des Trunkenheitsgrads dieses Zuges wird auf Femme Soule abgewälzt, und es geht sofort zur Glasauswahl über; nach dem nächsten Ziehen ist die Hand leer.",
+      "Der gesamte Anstieg des Trunkenheitsgrads dieses Zuges wird auf Femme Soule abgewälzt, und es geht sofort zur Glasauswahl über; nach dem nächsten Ziehen besteht die Hand nur noch aus 1 Check.",
+      "Der gesamte Anstieg des Trunkenheitsgrads dieses Zuges wird auf Femme Soule abgewälzt, und es geht sofort zur Glasauswahl über; nach dem nächsten Ziehen besteht die Hand nur noch aus 2 Check.",
+      "Der gesamte Anstieg des Trunkenheitsgrads dieses Zuges wird auf Femme Soule abgewälzt, und es geht sofort zur Glasauswahl über; nach dem nächsten Ziehen besteht die Hand nur noch aus 3 Check."
+    ]
+  },
+  "tricks": {
+    "1": "Check",
+    "10": "Reset Shot",
+    "101": "Dämonenleber Lv. 1",
+    "102": "Dämonenleber Lv. 2",
+    "103": "Dämonenleber Lv. 3",
+    "104": "Dämonenleber Lv. MAX",
+    "2": "Zweihand",
+    "201": "Übler Rausch Lv. 1",
+    "202": "Übler Rausch Lv. 2",
+    "203": "Übler Rausch Lv. 3",
+    "204": "Übler Rausch Lv. MAX",
+    "3": "Abkühlen",
+    "4": "Segen der Dämonin",
+    "5": "Glocke der Verwirrung",
+    "6": "Breakthrough",
+    "7": "Doping",
+    "8": "Himmel und Hölle",
+    "9": "Pukey Kiss"
+  }
+}

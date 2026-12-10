@@ -1,0 +1,126 @@
+/* インポート順は必ず tailwindcss が先。逆にすると HeroUI のトークンが上書きされる。 */
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+@theme {
+  /* 悪魔のバーの色。夜の紫の地に、赤い酒と金のふち。 */
+  --color-bar-night: #0c0610;
+  --color-bar-ink: #160c1b;
+  --color-bar-velvet: #22112b;
+  --color-hell: #ff3d6e;
+  --color-ember: #ff8a3d;
+  --color-gold: #f2c14e;
+  --color-absinthe: #7ee8a6;
+  --color-chaser: #5cc8f2;
+  --color-sin: #a77bff;
+
+  /* Tier 表の段の色 */
+  --color-tier-s: #ff3d6e;
+  --color-tier-a: #ff8a3d;
+  --color-tier-b: #f2c14e;
+  --color-tier-c: #7ee8a6;
+  --color-tier-d: #5cc8f2;
+
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+    'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', 'Noto Sans KR', 'Noto Sans TC',
+    'Noto Sans SC', 'Noto Sans Thai', 'Meiryo', 'Malgun Gothic', 'Microsoft JhengHei', sans-serif;
+  --font-display: 'Georgia', 'Times New Roman', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+
+  --animate-smoke: smoke 22s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 3.2s linear infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
+
+  @keyframes smoke {
+    0% {
+      transform: translate3d(-6%, -4%, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(6%, 5%, 0) scale(1.15);
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(2deg);
+    }
+  }
+}
+
+/* 配色は夜の店に合わせたダークのみ。 */
+:root {
+  --surface: var(--color-bar-night);
+  --text-strong: #f8ecf3;
+  --text-muted: #bba6b8;
+  --card: rgb(34 17 43 / 0.72);
+  --card-border: rgb(255 255 255 / 0.09);
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    background-color: var(--surface);
+    color: var(--text-strong);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
+    appearance: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .text-muted {
+    color: var(--text-muted);
+  }
+
+  /* すりガラスのカード */
+  .glass-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+  }
+
+  /* 金のふちの見出し文字 */
+  .gilded {
+    background: linear-gradient(
+      100deg,
+      #fff3d0 0%,
+      #f2c14e 30%,
+      #ff8a3d 55%,
+      #f2c14e 80%,
+      #fff3d0 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-shimmer);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gilded,
+  .animate-smoke,
+  .animate-bob {
+    animation: none;
+  }
+}

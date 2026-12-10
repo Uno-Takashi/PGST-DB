@@ -1,0 +1,52 @@
+# お酒。名前はゲームの文言 (dataset/terms/<言語>.json の drinks) から引く。
+# alcohol: 度数 (飲んだときの酔い度の増え方の基準)。special: 特殊酒。
+# tp: ゲーム内のデータ TP の値。何に効くかは未確認なので画面には出していない。
+
+- id: 10 # ヘルモット
+  alcohol: 1
+  tp: 1
+  special: false
+- id: 20 # ヘルテキーラ
+  alcohol: 5
+  tp: 1
+  special: false
+- id: 30 # お水
+  alcohol: -3
+  tp: 1
+  special: false
+- id: 40 # ヘルスピリタス
+  alcohol: 9
+  tp: 2
+  special: false
+- id: 50 # ルシファブサン
+  alcohol: 1
+  tp: 2
+  special: true
+- id: 60 # ベルフェミード
+  alcohol: 1
+  tp: 2
+  special: true
+- id: 70 # アスモレット
+  alcohol: 1
+  tp: 3
+  special: true
+- id: 80 # サタウォッカ
+  alcohol: 5
+  tp: 0
+  special: true
+- id: 90 # マモントロー
+  alcohol: 5
+  tp: 2
+  special: true
+- id: 100 # レヴィアヴィット
+  alcohol: 5
+  tp: 3
+  special: true
+- id: 110 # ベルゼバボン
+  alcohol: 5
+  tp: 3
+  special: true
+- id: 120 # アスタキーラ
+  alcohol: 1
+  tp: 3
+  special: true

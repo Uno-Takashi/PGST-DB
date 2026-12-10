@@ -1,0 +1,177 @@
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import { motion, useScroll, useTransform } from 'motion/react'
+import { useRef } from 'react'
+import { LuArrowRight } from 'react-icons/lu'
+import { LOCALES } from '@/infrastructure/i18n/locales'
+import { useData } from '@/presentation/providers/DataContext'
+import { useI18n } from '@/presentation/providers/I18nContext'
+import { NavLink } from '@/presentation/components/app/NavLink'
+import { NAV_ITEMS } from '@/presentation/components/app/navItems'
+import { ShotGlasses } from '@/presentation/components/home/ShotGlasses'
+import { CountUp } from '@/presentation/components/ui/CountUp'
+import { Reveal, RevealItem } from '@/presentation/components/ui/Reveal'
+import { TiltCard } from '@/presentation/components/ui/TiltCard'
+import type { MessageKey } from '@/infrastructure/i18n/messages'
+
+const SECTION_DESC: Record<(typeof NAV_ITEMS)[number]['page'], MessageKey> = {
+  drinks: 'home.drinks.desc',
+  tricks: 'home.tricks.desc',
+  tier: 'tier.desc',
+  famRules: 'home.famRules.desc',
+  souls: 'home.souls.desc',
+  guide: 'home.guide.desc',
+}
+
+export function HomePage() {
+  const { t, game, terms } = useI18n()
+  const { catalog, image } = useData()
+  const hero = useRef<HTMLElement>(null)
+
+  // 見出しの文字は GSAP で、下から順に落ちてきて跳ねる
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.hero-word', {
+          yPercent: 120,
+          rotate: () => gsap.utils.random(-12, 12),
+          opacity: 0,
+          stagger: 0.08,
+          duration: 0.9,
+          ease: 'back.out(1.8)',
+        })
+        gsap.from('.hero-fade', { y: 20, opacity: 0, stagger: 0.12, delay: 0.5, duration: 0.7 })
+      })
+      return () => mm.revert()
+    },
+    { scope: hero },
+  )
+
+  // 奥のボトルは読み進めるとゆっくり昇る (視差)
+  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] })
+  const yFar = useTransform(scrollYProgress, [0, 1], [0, -160])
+  const yNear = useTransform(scrollYProgress, [0, 1], [0, -320])
+  const strongest = [...catalog.drinks].sort((a, b) => b.alcohol - a.alcohol)[0]
+  const tricks = catalog.tricks.filter((tr) => !tr.derived).length
+
+  const counts = [
+    { n: catalog.drinks.length, label: t('home.count.drinks') },
+    { n: tricks, label: t('home.count.tricks') },
+    { n: catalog.famRules.length, label: t('home.count.famRules') },
+    { n: catalog.souls.length, label: t('home.count.souls') },
+    { n: LOCALES.length, label: t('home.count.languages') },
+  ]
+
+  return (
+    <>
+      <section ref={hero} className="relative isolate overflow-hidden pt-10 pb-16 sm:pt-16">
+        <motion.div
+          aria-hidden
+          style={{ y: yFar }}
+          className="absolute top-8 right-2 -z-10 hidden w-24 opacity-40 blur-[1px] md:block"
+        >
+          {image('drinks', 50) ? (
+            <img src={image('drinks', 50) ?? ''} alt="" className="animate-bob" />
+          ) : null}
+        </motion.div>
+        <motion.div
+          aria-hidden
+          style={{ y: yNear }}
+          className="absolute right-28 bottom-0 -z-10 hidden w-28 opacity-60 md:block"
+        >
+          {image('drinks', 120) ? (
+            <img
+              src={image('drinks', 120) ?? ''}
+              alt=""
+              className="animate-bob [animation-delay:-2s]"
+            />
+          ) : null}
+        </motion.div>
+
+        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <p className="hero-fade text-gold mb-4 text-sm font-bold tracking-[0.3em] uppercase">
+              {t('home.kicker')}
+            </p>
+            <h1
+              className="font-display text-5xl leading-[0.95] font-black tracking-tight sm:text-7xl"
+              aria-label="PUKEY GODDESS SHOT TRICK DB"
+            >
+              {['PUKEY', 'GODDESS', 'SHOT TRICK'].map((word) => (
+                <span key={word} aria-hidden className="block overflow-hidden pb-1">
+                  <span className="hero-word inline-block">{word}</span>
+                </span>
+              ))}
+              <span aria-hidden className="block overflow-hidden">
+                <span className="hero-word gilded inline-block">DATABASE</span>
+              </span>
+            </h1>
+            <p className="hero-fade text-muted mt-6 max-w-xl leading-relaxed">{t('home.lead')}</p>
+            <div className="hero-fade mt-8 flex flex-wrap items-center gap-3">
+              <NavLink
+                to={{ page: 'tricks' }}
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-hell to-ember px-6 py-3 font-bold text-white shadow-[0_10px_40px_rgb(255_61_110/0.45)] transition hover:shadow-[0_10px_60px_rgb(255_61_110/0.7)]"
+              >
+                {t('home.explore')}
+                <LuArrowRight
+                  aria-hidden
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </NavLink>
+              {strongest ? (
+                <span className="text-muted text-sm">
+                  {t('home.strongest')}:{' '}
+                  <strong className="text-hell">
+                    {terms.drinks[strongest.id]} (+{strongest.alcohol})
+                  </strong>
+                </span>
+              ) : null}
+            </div>
+          </div>
+          <div className="hero-fade flex justify-center">
+            <ShotGlasses />
+          </div>
+        </div>
+      </section>
+
+      <Reveal as="section" className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        {counts.map((c) => (
+          <RevealItem key={c.label} className="glass-card rounded-2xl p-4 text-center">
+            <CountUp
+              to={c.n}
+              className="font-display gilded block text-4xl font-black tabular-nums"
+            />
+            <span className="text-muted text-xs">{c.label}</span>
+          </RevealItem>
+        ))}
+      </Reveal>
+
+      <section className="mt-16">
+        <h2 className="font-display mb-6 text-2xl font-bold">{t('home.sections')}</h2>
+        <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {NAV_ITEMS.map((item) => (
+            <RevealItem key={item.page}>
+              <TiltCard className="glass-card h-full rounded-3xl">
+                <NavLink to={{ page: item.page }} className="group flex h-full flex-col gap-3 p-6">
+                  <item.icon
+                    aria-hidden
+                    className="text-gold text-4xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
+                  />
+                  <h3 className="font-display text-xl font-bold">
+                    {item.glossary ? game(item.glossary, item.label) : t(item.label)}
+                  </h3>
+                  <p className="text-muted text-sm leading-relaxed">{t(SECTION_DESC[item.page])}</p>
+                  <LuArrowRight
+                    aria-hidden
+                    className="text-hell mt-auto transition-transform group-hover:translate-x-2"
+                  />
+                </NavLink>
+              </TiltCard>
+            </RevealItem>
+          ))}
+        </Reveal>
+      </section>
+    </>
+  )
+}
