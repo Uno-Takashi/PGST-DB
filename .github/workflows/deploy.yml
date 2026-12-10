@@ -1,8 +1,10 @@
 name: deploy
 
 # main への push では動かさない。公開するタイミングは人が決める。
+# ふだんはリリース (release.yml) から呼ばれる。手動で実行すると、リリースを作らずに公開だけをやり直せる。
 on:
   workflow_dispatch:
+  workflow_call:
 
 # Pages へのデプロイに必要な権限
 permissions:

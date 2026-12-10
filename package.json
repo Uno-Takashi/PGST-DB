@@ -1,6 +1,6 @@
 {
   "name": "pgst-db",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "PUKEY GODDESS SHOT TRICK のお酒・酩酊トリック・ファムトリック・魂のデータベース",
   "type": "module",

@@ -8,6 +8,13 @@
   PUKEY GODDESS SHOT TRICK のお酒・酩酊トリック・ファムトリック・魂をまとめた、非公式のデータベースサイト。
 </p>
 
+<p align="center">
+  <a href="https://pgst-db.u-not.app/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fpgst-db.u-not.app%2F&label=pgst-db.u-not.app" alt="サイトの稼働状況"></a>
+  <a href="https://github.com/Uno-Takashi/PGST-DB/actions/workflows/ci.yml"><img src="https://github.com/Uno-Takashi/PGST-DB/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/Uno-Takashi/PGST-DB/actions/workflows/release.yml"><img src="https://github.com/Uno-Takashi/PGST-DB/actions/workflows/release.yml/badge.svg" alt="release"></a>
+  <a href="https://github.com/Uno-Takashi/PGST-DB/releases/latest"><img src="https://img.shields.io/github/v/release/Uno-Takashi/PGST-DB" alt="最新のリリース"></a>
+</p>
+
 ## 概要
 
 - ゲームのファイルから取り出した数値と文言を、検索・絞り込みしながら見られる静的サイトです
@@ -38,7 +45,7 @@ Node.js (LTS) が必要です。
 ```bash
 corepack enable
 pnpm install
-pnpm dev        # http://localhost:5173/PGST-DB/
+pnpm dev        # http://localhost:5173/
 ```
 
 [Dev Container](https://code.visualstudio.com/docs/devcontainers/containers) にも対応しています（`.devcontainer/`）。
@@ -131,7 +138,18 @@ scripts/            ゲームの画像を置くスクリプト
 
 ## 公開
 
-`.github/workflows/deploy.yml` を手動で実行すると、GitHub Pages に公開します
+公開先は <https://pgst-db.u-not.app/> です（GitHub Pages の独自ドメイン）。
+
+公開はリリースと一緒に行います。
+
+1. `package.json` の `version` を上げる PR を作り、マージする
+2. GitHub の Actions で [`release`](./.github/workflows/release.yml) を main から実行する
+
+`release` は検査を通したあと、タグ `v<version>` を切って [GitHub のリリース](https://github.com/Uno-Takashi/PGST-DB/releases)を作り
+（変更点は前のリリースからの PR を自動でまとめます）、その中身を GitHub Pages に公開します。
+同じ版を 2 度は出せないので、出し直すときは `version` を上げます。
+
+リリースを作らずに公開だけをやり直すときは、[`deploy`](./.github/workflows/deploy.yml) を手動で実行します
 （リポジトリの Settings で Pages のソースを GitHub Actions にしておきます）。
 公開先の URL は [`.env`](./.env) の `VITE_SITE_URL` と `VITE_BASE_PATH` で決まります。
 

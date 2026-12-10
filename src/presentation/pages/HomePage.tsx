@@ -1,7 +1,7 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { LuArrowRight } from 'react-icons/lu'
 import { LOCALES } from '@/infrastructure/i18n/locales'
 import { useData } from '@/presentation/providers/DataContext'
@@ -52,6 +52,17 @@ export function HomePage() {
   const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] })
   const yFar = useTransform(scrollYProgress, [0, 1], [0, -160])
   const yNear = useTransform(scrollYProgress, [0, 1], [0, -320])
+  // 飾りのボトルは、開くたびに違うお酒にする。絵の一覧は後から届くので、
+  // 先に乱数だけ決めておき、絵のあるお酒が分かってから当てはめる
+  const [seeds] = useState(() => [Math.random(), Math.random()] as const)
+  const [farBottle, nearBottle] = useMemo(() => {
+    const sources = catalog.drinks.flatMap((d) => image('drinks', d.id) ?? [])
+    if (sources.length === 0) return [null, null]
+    const far = Math.floor(seeds[0] * sources.length)
+    // 2 本目は 1 本目を除いた中から選ぶ (同じお酒を並べない)
+    const rest = sources.filter((_, i) => i !== far)
+    return [sources[far] ?? null, rest[Math.floor(seeds[1] * rest.length)] ?? null]
+  }, [catalog, image, seeds])
   const strongest = [...catalog.drinks].sort((a, b) => b.alcohol - a.alcohol)[0]
   const tricks = catalog.tricks.filter((tr) => !tr.derived).length
 
@@ -71,21 +82,15 @@ export function HomePage() {
           style={{ y: yFar }}
           className="absolute top-8 right-2 -z-10 hidden w-24 opacity-40 blur-[1px] md:block"
         >
-          {image('drinks', 50) ? (
-            <img src={image('drinks', 50) ?? ''} alt="" className="animate-bob" />
-          ) : null}
+          {farBottle ? <img src={farBottle} alt="" className="animate-bob" /> : null}
         </motion.div>
         <motion.div
           aria-hidden
           style={{ y: yNear }}
           className="absolute right-28 bottom-0 -z-10 hidden w-28 opacity-60 md:block"
         >
-          {image('drinks', 120) ? (
-            <img
-              src={image('drinks', 120) ?? ''}
-              alt=""
-              className="animate-bob [animation-delay:-2s]"
-            />
+          {nearBottle ? (
+            <img src={nearBottle} alt="" className="animate-bob [animation-delay:-2s]" />
           ) : null}
         </motion.div>
 
