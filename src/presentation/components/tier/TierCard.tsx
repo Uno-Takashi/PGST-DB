@@ -34,7 +34,7 @@ export function TierCard({
       layoutId={`tier-card-${card.key}`}
       transition={{ type: 'spring', stiffness: 520, damping: 38 }}
       whileHover={{ y: -4 }}
-      className="relative shrink-0"
+      className="relative shrink-0 select-none [-webkit-touch-callout:none]"
     >
       <button
         type="button"

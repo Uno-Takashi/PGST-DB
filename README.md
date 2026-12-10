@@ -8,6 +8,10 @@
   PUKEY GODDESS SHOT TRICK のお酒・酩酊トリック・ファムトリック・魂をまとめた、非公式のデータベースサイト。
 </p>
 
+<h3 align="center">
+  <a href="https://pgst-db.u-not.app/">🍸 pgst-db.u-not.app でサイトを開く</a>
+</h3>
+
 <p align="center">
   <a href="https://pgst-db.u-not.app/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fpgst-db.u-not.app%2F&label=pgst-db.u-not.app" alt="サイトの稼働状況"></a>
   <a href="https://github.com/Uno-Takashi/PGST-DB/actions/workflows/ci.yml"><img src="https://github.com/Uno-Takashi/PGST-DB/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>

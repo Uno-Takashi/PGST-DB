@@ -106,8 +106,7 @@ export const ja = {
     'ゲームの情報を基に作成していますが、アップデートなどで一時的に異なる可能性があります。',
 
   'tier.title': '酩酊トリック Tier 表',
-  'tier.lead':
-    'トリックを好きな段に並べて、自分だけの Tier 表を作れます。段の名前・色・数は自由に変えられ、画像で保存したりリンクで共有したりできます。',
+  'tier.lead': 'トリックを好きな段に並べて、自分だけの Tier 表を作れます。',
   'tier.desc': 'トリックを自由に並べて、画像で保存・リンクで共有。',
   'tier.boardTitle': '表のタイトル',
   'tier.boardTitle.placeholder': 'タイトルを付ける (例: 濃いめ攻略 Tier)',
@@ -115,7 +114,6 @@ export const ja = {
   'tier.hint':
     'カードをドラッグするか、カードを押してから置きたい段を押すと動かせます。カードに重ねると効果が出ます。',
   'tier.selected': '{name} を選択中。置きたい段を押してください。',
-  'tier.dropHere': 'ここにカードを置く',
   'tier.card.select': '{name} を選ぶ',
   'tier.row.moveHere': '選んだカードを {label} に置く',
   'tier.row.label': '段の名前',

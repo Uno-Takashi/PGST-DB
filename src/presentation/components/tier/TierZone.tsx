@@ -5,10 +5,11 @@ import { DRAG_TYPE } from './tierCardData'
 /**
  * カードを受け取る場所 (段と未分類)。ドラッグで落とすか、カードを選んでから押すと受け取る。
  * 選んでいる間は「ここに置く」ボタンを出す (キーボードと読み上げでも動かせるように)。
+ *
+ * ドラッグの始めや続けて押したときに名前の文字が選ばれないよう、中は選択できなくする。
  */
 export function TierZone({
   label,
-  empty,
   canReceive,
   receiveLabel,
   onReceiveSelected,
@@ -18,8 +19,6 @@ export function TierZone({
 }: {
   /** 読み上げ用の場所の名前。 */
   label: string
-  /** カードがないときに出す文言。 */
-  empty: string | null
   /** 選んでいるカードがあり、ここへ動かせるか。 */
   canReceive: boolean
   receiveLabel: string
@@ -58,12 +57,9 @@ export function TierZone({
       onDragLeave={onDragLeave}
       onDrop={onDrop}
       onClick={canReceive ? onReceiveSelected : undefined}
-      className={`flex min-h-[9rem] flex-1 items-start gap-2 p-2 transition-colors sm:min-h-[11rem] ${scroll ? 'overflow-x-auto' : 'flex-wrap content-start'} ${over ? 'bg-gold/15' : ''} ${canReceive ? 'cursor-pointer hover:bg-white/5' : ''}`}
+      className={`flex min-h-[9rem] flex-1 items-start gap-2 p-2 transition-colors select-none sm:min-h-[11rem] ${scroll ? 'overflow-x-auto' : 'flex-wrap content-start'} ${over ? 'bg-gold/15' : ''} ${canReceive ? 'cursor-pointer hover:bg-white/5' : ''}`}
     >
       {children}
-      {empty !== null && !canReceive ? (
-        <span className="text-muted self-center px-2 text-xs opacity-70">{empty}</span>
-      ) : null}
       {canReceive ? (
         <button
           type="button"

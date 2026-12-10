@@ -53,7 +53,7 @@ function ToolButton({
       onClick={onClick}
       disabled={disabled}
       whileTap={disabled ? undefined : { scale: 0.94 }}
-      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${primary ? 'bg-gradient-to-r from-hell to-ember text-white shadow-[0_6px_24px_rgb(255_61_110/0.4)] hover:shadow-[0_6px_32px_rgb(255_61_110/0.7)]' : 'glass-card hover:border-white/30'}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition select-none disabled:cursor-not-allowed disabled:opacity-40 ${primary ? 'bg-gradient-to-r from-hell to-ember text-white shadow-[0_6px_24px_rgb(255_61_110/0.4)] hover:shadow-[0_6px_32px_rgb(255_61_110/0.7)]' : 'glass-card hover:border-white/30'}`}
     >
       <span aria-hidden className="text-sm">
         {icon}

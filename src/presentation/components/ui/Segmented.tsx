@@ -19,7 +19,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="glass-card inline-flex flex-wrap gap-1 rounded-full p-1"
+      className="glass-card inline-flex flex-wrap gap-1 rounded-full p-1 select-none"
     >
       {options.map((option) => {
         const selected = option.value === value
