@@ -88,6 +88,10 @@ export const en: Record<MessageKey, string> = {
 
   'guide.title': 'How to play',
   'guide.lead': 'The rules of a match and how the game progresses.',
+  'guide.steam.title': 'Available on Steam',
+  'guide.steam.desc':
+    'A shot-for-shot drinking duel in a devil’s bar. Want to play? Head to the store page.',
+  'guide.steam.cta': 'View on Steam',
   'guide.match.title': 'The match (shot duel)',
   'guide.match.1':
     'Your opponent is Femme Soule, the devil bartender. Three glasses appear each turn.',
