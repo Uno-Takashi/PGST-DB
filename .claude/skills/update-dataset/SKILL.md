@@ -83,6 +83,7 @@ dotnet run -- dump "$game\Content\Paks" <一覧に出たパス> $env:TEMP\Mappin
 
 - 項目の意味は各 YAML の冒頭のコメントと、`src/infrastructure/dataset/datasetSchema.ts` にある
 - ID が増えた・消えた項目は YAML にも足す・消す。名前の文言がない ID は載せない
+- ファムトリックは、データアセットで `bIsEnabled` が `false` のものを載せない
 - 読み取れなかった値は推測で埋めない。`null` にするか、利用者に確かめる
 
 ### 4. 画像を取り出す
